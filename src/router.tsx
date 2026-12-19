@@ -60,4 +60,6 @@ export const appRouter = createBrowserRouter([
       { path: '*', element: <NotFoundPage /> },
     ],
   },
-]);
+], {
+  basename: import.meta.env.BASE_URL,
+});

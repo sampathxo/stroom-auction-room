@@ -26,6 +26,16 @@ interface TeamLogoProps {
  * Reusable TeamLogo component preserving exact 1:1 proportions and original
  * STROOM franchise crest artwork with automatic local asset fallback.
  */
+function resolveWithBaseUrl(assetPath: string): string {
+  if (!assetPath || /^https?:\/\//i.test(assetPath) || assetPath.startsWith('data:')) {
+    return assetPath;
+  }
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  const trimmedAsset = assetPath.startsWith('/') ? assetPath.slice(1) : assetPath;
+  return `${normalizedBase}${trimmedAsset}`;
+}
+
 export function TeamLogo({
   teamId,
   src,
@@ -35,9 +45,10 @@ export function TeamLogo({
   framed = true,
   className,
 }: TeamLogoProps) {
-  const canonicalFallback =
-    fallbackSrc || (teamId ? getOfficialTeamLogoPath(teamId) : '');
-  const primarySrc = src || canonicalFallback;
+  const canonicalFallback = resolveWithBaseUrl(
+    fallbackSrc || (teamId ? getOfficialTeamLogoPath(teamId) : '')
+  );
+  const primarySrc = resolveWithBaseUrl(src || '') || canonicalFallback;
   const [failedPrimary, setFailedPrimary] = useState(false);
 
   const resolvedSrc = failedPrimary && canonicalFallback ? canonicalFallback : primarySrc;
