@@ -19,6 +19,7 @@ dist-ssr
 functions/node_modules
 functions/lib
 supabase/.temp/
+.netlify/
 
 # Editor directories and files
 .vscode/*
