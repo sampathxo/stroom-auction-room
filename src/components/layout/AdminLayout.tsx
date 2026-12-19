@@ -48,8 +48,12 @@ export function AdminLayout() {
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:flex-col border-r border-white/10 bg-[#0C0E13] sticky top-0 h-screen">
         <div className="h-16 px-5 border-b border-white/10 flex items-center gap-3 shrink-0">
-          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#F5C451] to-[#9B7E24] flex items-center justify-center text-[#090A0D] shadow-md shadow-[#D4AF37]/20">
-            <Gavel className="w-5 h-5" />
+          <div className="w-10 h-10 rounded-full overflow-hidden bg-black shrink-0 shadow-md shadow-orange-500/15">
+            <img
+              src={`${import.meta.env.BASE_URL}assets/stroom-logo.png`}
+              alt="STROOM – STRANGERS.ROOM"
+              className="w-full h-full object-cover"
+            />
           </div>
           <div className="leading-tight">
             <div className="font-crest text-sm font-bold tracking-wider gold-gradient-text">
@@ -119,6 +123,11 @@ export function AdminLayout() {
             >
               {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
+            <img
+              src={`${import.meta.env.BASE_URL}assets/stroom-logo.png`}
+              alt="STROOM – STRANGERS.ROOM"
+              className="lg:hidden w-8 h-8 rounded-full object-cover bg-black shrink-0"
+            />
             <span className="text-xs uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">
               STROOM – The Auction Room • Admin Control
             </span>

@@ -2,7 +2,6 @@ import { useState } from 'react';
 import {
   Award,
   BookOpen,
-  Gavel,
   Lock,
   Menu,
   Radio,
@@ -65,10 +64,12 @@ export function PublicLayout() {
       <header className="sticky top-0 z-40 bg-[#0B0C10]/95 backdrop-blur-md border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#F5C451] via-[#D4AF37] to-[#8D6E1B] p-[1px] shadow-lg shadow-[#D4AF37]/15">
-              <div className="w-full h-full rounded-[11px] bg-[#0B0C10] flex items-center justify-center">
-                <Gavel className="w-5 h-5 text-[#F5C451] group-hover:rotate-[-12deg] transition-transform" />
-              </div>
+            <div className="w-11 h-11 rounded-full overflow-hidden bg-black shrink-0 shadow-lg shadow-orange-500/15 group-hover:scale-105 transition-transform">
+              <img
+                src={`${import.meta.env.BASE_URL}assets/stroom-logo.png`}
+                alt="STROOM – STRANGERS.ROOM"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="leading-tight">
               <div className="font-crest text-base sm:text-lg font-bold tracking-wider gold-gradient-text">

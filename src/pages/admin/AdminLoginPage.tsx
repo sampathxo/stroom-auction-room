@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowLeft, Gavel, Lock, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, Lock, ShieldAlert } from 'lucide-react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { SupabaseConfigNotice } from '../../components/common/SupabaseConfigNotice';
 import { LoadingScreen } from '../../components/common/LoadingScreen';
@@ -66,8 +66,12 @@ export function AdminLoginPage() {
 
         <div className="charcoal-surface gold-border-glow rounded-2xl p-6 sm:p-8 space-y-6">
           <div className="text-center space-y-2">
-            <div className="w-12 h-12 mx-auto rounded-xl bg-gradient-to-br from-[#F5C451] to-[#9B7E24] flex items-center justify-center text-[#090A0D] shadow-lg shadow-[#D4AF37]/20">
-              <Gavel className="w-6 h-6" />
+            <div className="w-16 h-16 mx-auto rounded-full overflow-hidden bg-black shadow-lg shadow-orange-500/20">
+              <img
+                src={`${import.meta.env.BASE_URL}assets/stroom-logo.png`}
+                alt="STROOM – STRANGERS.ROOM"
+                className="w-full h-full object-cover"
+              />
             </div>
             <p className="text-[11px] uppercase tracking-[0.25em] text-[#D4AF37] font-semibold">
               Private Auctioneer Access
