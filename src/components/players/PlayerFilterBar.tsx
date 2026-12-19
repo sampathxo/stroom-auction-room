@@ -113,7 +113,6 @@ export function PlayerFilterBar({
             <option value="live">On Stage (Live)</option>
             <option value="sold">Sold</option>
             <option value="unsold">Unsold</option>
-            <option value="withdrawn">Withdrawn</option>
           </select>
         </div>
       </div>

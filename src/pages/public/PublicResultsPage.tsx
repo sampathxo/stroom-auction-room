@@ -243,7 +243,7 @@ export function PublicResultsPage() {
                                   ? 'bg-rose-500/20 text-rose-300'
                                   : b.type === 'sale_reversed'
                                     ? 'bg-amber-500/20 text-amber-300'
-                                    : b.type === 'withdrawn' || b.type === 'undo'
+                                    : b.type === 'undo'
                                       ? 'bg-zinc-800 text-zinc-400'
                                       : 'bg-[#D4AF37]/15 text-[#F5C451]'
                             )}

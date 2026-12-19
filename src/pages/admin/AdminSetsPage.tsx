@@ -218,7 +218,6 @@ export function AdminSetsPage() {
             totalPlayers,
             soldCount,
             unsoldCount,
-            withdrawnCount,
             availableCount,
             completionPercent,
           } = item;
@@ -300,7 +299,6 @@ export function AdminSetsPage() {
                   <div className="text-[10px] text-zinc-500">Unsold</div>
                   <div className="font-bold text-rose-300 tabular-nums">
                     {unsoldCount}
-                    {withdrawnCount > 0 ? ` (+${withdrawnCount}W)` : ''}
                   </div>
                 </div>
                 <div className="rounded-lg bg-[#0B0D12] py-2">

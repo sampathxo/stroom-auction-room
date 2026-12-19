@@ -10,7 +10,6 @@ import {
   PlayCircle,
   RotateCcw,
   Sparkles,
-  UserMinus,
 } from 'lucide-react';
 import { BidControlPad } from '../../components/admin/BidControlPad';
 import { FranchiseBidGrid } from '../../components/admin/FranchiseBidGrid';
@@ -41,7 +40,6 @@ import {
   hammerSold,
   hammerUnsold,
   markPlayerUnsoldDirect,
-  markPlayerWithdrawnDirect,
   placeBid,
   reopenCompletedSet,
   reversePlayerSale,
@@ -446,21 +444,6 @@ export function AdminAuctionPage() {
                         UNSOLD
                       </button>
 
-                      <button
-                        type="button"
-                        disabled={busy || isPaused || !isNextInOrder}
-                        onClick={() =>
-                          runAction(
-                            () => markPlayerWithdrawnDirect(p.playerId, uid!),
-                            `${p.name} marked WITHDRAWN.`
-                          )
-                        }
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-300 font-semibold text-xs hover:bg-zinc-700 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
-                      >
-                        <UserMinus className="w-3.5 h-3.5" />
-                        Withdraw
-                      </button>
-
                       {!isCurrentStage && isNextInOrder && (
                         <button
                           type="button"
@@ -480,23 +463,6 @@ export function AdminAuctionPage() {
                         </button>
                       )}
                     </>
-                  )}
-
-                  {p.status === 'unsold' && (
-                    <button
-                      type="button"
-                      disabled={busy || isPaused}
-                      onClick={() =>
-                        runAction(
-                          () => markPlayerWithdrawnDirect(p.playerId, uid!),
-                          `${p.name} marked WITHDRAWN.`
-                        )
-                      }
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs cursor-pointer"
-                    >
-                      <UserMinus className="w-3.5 h-3.5" />
-                      Withdraw
-                    </button>
                   )}
 
                   {isSold && (

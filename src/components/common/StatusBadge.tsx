@@ -39,7 +39,6 @@ export function PlayerStatusBadge({ status }: { status: PlayerStatus }) {
     live: 'On Stage',
     sold: 'Sold',
     unsold: 'Unsold',
-    withdrawn: 'Withdrawn',
   };
 
   return (

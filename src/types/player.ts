@@ -2,7 +2,7 @@ export type PlayerRole = 'Batsman' | 'Bowler' | 'All-Rounder' | 'Wicketkeeper';
 
 export type PlayerTier = 'Capped' | 'Uncapped';
 
-export type PlayerStatus = 'available' | 'live' | 'sold' | 'unsold' | 'withdrawn';
+export type PlayerStatus = 'available' | 'live' | 'sold' | 'unsold';
 
 export type NationalityType = 'Indian' | 'Overseas';
 

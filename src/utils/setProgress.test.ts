@@ -54,7 +54,7 @@ describe('computeAllSetsProgress', () => {
     const players = [
       makePlayer('p1', 'M1', 'sold'),
       makePlayer('p2', 'M1', 'unsold'),
-      makePlayer('p3', 'M1', 'withdrawn'),
+      makePlayer('p3', 'M1', 'unsold'),
       makePlayer('p4', 'M2', 'sold'),
       makePlayer('p5', 'M2', 'available'),
     ];
@@ -63,8 +63,7 @@ describe('computeAllSetsProgress', () => {
     expect(result.map((r) => r.set.setId)).toEqual(['M1', 'M2']);
 
     expect(result[0].soldCount).toBe(1);
-    expect(result[0].unsoldCount).toBe(1);
-    expect(result[0].withdrawnCount).toBe(1);
+    expect(result[0].unsoldCount).toBe(2);
     expect(result[0].availableCount).toBe(0);
     expect(result[0].completionPercent).toBe(100);
     expect(result[0].allResolved).toBe(true);

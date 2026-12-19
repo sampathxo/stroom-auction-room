@@ -51,8 +51,6 @@ export function getStatusBadgeClasses(status: PlayerStatus): string {
       return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
     case 'unsold':
       return 'bg-rose-500/15 text-rose-300 border-rose-500/40';
-    case 'withdrawn':
-      return 'bg-zinc-900 text-zinc-400 border-zinc-700 line-through';
     case 'available':
       return 'bg-zinc-800/80 text-zinc-300 border-zinc-700';
   }

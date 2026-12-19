@@ -54,11 +54,10 @@ export function LiveAuctionPage() {
   const metrics = useMemo(() => {
     const sold = players.filter((p) => p.status === 'sold').length;
     const unsold = players.filter((p) => p.status === 'unsold').length;
-    const withdrawn = players.filter((p) => p.status === 'withdrawn').length;
     const remaining = players.filter(
       (p) => p.status === 'available' || p.status === 'live'
     ).length;
-    const resolved = sold + unsold + withdrawn;
+    const resolved = sold + unsold;
     const progressPct =
       players.length > 0 ? Math.round((resolved / players.length) * 100) : 0;
 

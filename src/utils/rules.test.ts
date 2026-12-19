@@ -136,7 +136,7 @@ describe('STROOM auction rules (Rupee integer math)', () => {
       ).allowed
     ).toBe(false);
     expect(
-      validateDirectSale(team, makePlayer({ status: 'withdrawn' }), 25_000_000)
+      validateDirectSale(team, makePlayer({ status: 'unsold' }), 25_000_000)
         .allowed
     ).toBe(false);
   });

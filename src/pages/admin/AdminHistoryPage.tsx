@@ -112,7 +112,6 @@ export function AdminHistoryPage() {
               <option value="increment">Increment Bid</option>
               <option value="hammer_sold">Hammer SOLD</option>
               <option value="hammer_unsold">Hammer UNSOLD</option>
-              <option value="withdrawn">Withdrawn</option>
               <option value="sale_reversed">Sale Reversed (Correction)</option>
               <option value="set_started">Set Started</option>
               <option value="set_reopened">Set Reopened</option>
@@ -196,7 +195,7 @@ export function AdminHistoryPage() {
                                     ? 'bg-rose-500/20 text-rose-300'
                                     : b.type === 'sale_reversed'
                                       ? 'bg-amber-500/20 text-amber-300'
-                                      : b.type === 'withdrawn' || b.type === 'undo'
+                                      : b.type === 'undo'
                                         ? 'bg-zinc-800 text-zinc-400'
                                         : 'bg-[#D4AF37]/15 text-[#F5C451]'
                               )}

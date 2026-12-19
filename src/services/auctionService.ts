@@ -152,19 +152,6 @@ export async function markPlayerUnsoldDirect(
   }
 }
 
-export async function markPlayerWithdrawnDirect(
-  playerId: string,
-  _adminUid?: string
-): Promise<void> {
-  const supabase = getSupabaseClient();
-  const { error } = await supabase.rpc('mark_player_withdrawn', {
-    p_player_id: playerId,
-  });
-  if (error) {
-    throw toSupabaseError(error, `Failed to mark "${playerId}" withdrawn.`);
-  }
-}
-
 export async function reversePlayerSale(
   playerId: string,
   reason: string,

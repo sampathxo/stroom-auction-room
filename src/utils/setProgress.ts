@@ -5,7 +5,6 @@ export interface ComputedSetProgress {
   totalPlayers: number;
   soldCount: number;
   unsoldCount: number;
-  withdrawnCount: number;
   availableCount: number;
   resolvedCount: number;
   completionPercent: number;
@@ -29,18 +28,16 @@ export function computeAllSetsProgress(
       const list = bySet.get(set.setId) ?? [];
       let soldCount = 0;
       let unsoldCount = 0;
-      let withdrawnCount = 0;
       let availableCount = 0;
 
       for (const p of list) {
         if (p.status === 'sold') soldCount += 1;
         else if (p.status === 'unsold') unsoldCount += 1;
-        else if (p.status === 'withdrawn') withdrawnCount += 1;
         else availableCount += 1;
       }
 
       const totalPlayers = set.totalPlayers || list.length;
-      const resolvedCount = soldCount + unsoldCount + withdrawnCount;
+      const resolvedCount = soldCount + unsoldCount;
       const completionPercent =
         totalPlayers > 0
           ? Math.min(100, Math.round((resolvedCount / totalPlayers) * 100))
@@ -51,7 +48,6 @@ export function computeAllSetsProgress(
         totalPlayers,
         soldCount,
         unsoldCount,
-        withdrawnCount,
         availableCount,
         resolvedCount,
         completionPercent,

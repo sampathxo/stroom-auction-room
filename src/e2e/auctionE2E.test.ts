@@ -227,9 +227,6 @@ class InMemorySupabaseEngine {
       if (player.status === 'sold' || player.sold_team_id !== null) {
         throw new Error(`${String(player.name)} is already SOLD and cannot be sold twice.`);
       }
-      if (player.status === 'withdrawn') {
-        throw new Error(`${String(player.name)} is WITHDRAWN and cannot be sold.`);
-      }
       if (player.status !== 'available' && player.status !== 'live') {
         throw new Error(`${String(player.name)} must be available or live before sale.`);
       }

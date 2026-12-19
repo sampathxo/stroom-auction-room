@@ -134,7 +134,7 @@ export interface Database {
           matches: number;
           span: string;
           is_pinned_deccan_legend: boolean;
-          status: 'available' | 'live' | 'sold' | 'unsold' | 'withdrawn';
+          status: 'available' | 'live' | 'sold' | 'unsold';
           sold_team_id: string | null;
           sold_team_code: string | null;
           sold_price_in_rupees: number | null;
@@ -160,7 +160,7 @@ export interface Database {
           matches?: number;
           span?: string;
           is_pinned_deccan_legend?: boolean;
-          status?: 'available' | 'live' | 'sold' | 'unsold' | 'withdrawn';
+          status?: 'available' | 'live' | 'sold' | 'unsold';
           sold_team_id?: string | null;
           sold_team_code?: string | null;
           sold_price_in_rupees?: number | null;
@@ -218,7 +218,6 @@ export interface Database {
             | 'increment'
             | 'hammer_sold'
             | 'hammer_unsold'
-            | 'withdrawn'
             | 'sale_reversed'
             | 'set_started'
             | 'set_reopened'
@@ -286,7 +285,6 @@ export interface Database {
             | 'SALE_CONFIRMED'
             | 'SALE_REVERSED'
             | 'PLAYER_UNSOLD'
-            | 'PLAYER_WITHDRAWN'
             | 'SET_STARTED'
             | 'SET_ADVANCED'
             | 'SET_REOPENED'
@@ -372,10 +370,6 @@ export interface Database {
         Returns: Json;
       };
       mark_player_unsold: {
-        Args: { p_player_id: string };
-        Returns: Json;
-      };
-      mark_player_withdrawn: {
         Args: { p_player_id: string };
         Returns: Json;
       };
