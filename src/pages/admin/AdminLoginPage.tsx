@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowLeft, Gavel, Lock, ShieldAlert } from 'lucide-react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { FirebaseConfigNotice } from '../../components/common/FirebaseConfigNotice';
+import { SupabaseConfigNotice } from '../../components/common/SupabaseConfigNotice';
 import { LoadingScreen } from '../../components/common/LoadingScreen';
-import { isFirebaseConfigured } from '../../firebase/config';
+import { isSupabaseConfigured } from '../../lib/supabase';
 import { useAuth } from '../../hooks/useAuth';
 import { loginAdmin } from '../../services/authService';
 
@@ -18,10 +18,10 @@ export function AdminLoginPage() {
   const redirectTo =
     (location.state as { from?: string } | null)?.from || '/admin';
 
-  if (!isFirebaseConfigured) {
+  if (!isSupabaseConfigured) {
     return (
       <div className="min-h-screen bg-[#090A0D] p-6">
-        <FirebaseConfigNotice />
+        <SupabaseConfigNotice />
       </div>
     );
   }
@@ -124,8 +124,8 @@ export function AdminLoginPage() {
           </form>
 
           <p className="text-[11px] text-zinc-500 text-center leading-relaxed">
-            Secured by Firebase Authentication & Cloud Firestore{' '}
-            <code className="text-zinc-400">users/&#123;uid&#125;</code> role check.
+            Secured by Supabase Auth & PostgreSQL{' '}
+            <code className="text-zinc-400">public.users</code> role check.
           </p>
         </div>
       </div>

@@ -152,7 +152,7 @@ export function AdminSettingsPage() {
       <div className="charcoal-surface rounded-2xl p-6 space-y-2 text-xs text-zinc-400">
         <div className="flex items-center gap-2 text-white font-semibold">
           <Shield className="w-4 h-4 text-[#F5C451]" />
-          Authenticated Firebase Admin Session
+          Authenticated Supabase Admin Session
         </div>
         <div>
           Email: <span className="text-zinc-200 font-mono">{email}</span>

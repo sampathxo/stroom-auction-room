@@ -1,7 +1,7 @@
 import { CheckCircle2, ShieldCheck, Sparkles, Star } from 'lucide-react';
-import { FirebaseConfigNotice } from '../../components/common/FirebaseConfigNotice';
+import { SupabaseConfigNotice } from '../../components/common/SupabaseConfigNotice';
 import { LoadingScreen } from '../../components/common/LoadingScreen';
-import { isFirebaseConfigured } from '../../firebase/config';
+import { isSupabaseConfigured } from '../../lib/supabase';
 import { useSets } from '../../hooks/useSets';
 import { cn } from '../../utils/cn';
 
@@ -18,7 +18,7 @@ const OFFICIAL_RULES = [
 export function ScheduleRulesPage() {
   const { sets, loading } = useSets();
 
-  if (!isFirebaseConfigured) return <FirebaseConfigNotice />;
+  if (!isSupabaseConfigured) return <SupabaseConfigNotice />;
   if (loading) return <LoadingScreen label="Loading Auction Schedule & Rules..." />;
 
   return (

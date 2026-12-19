@@ -146,3 +146,14 @@ export function getSupabaseClient(): SupabaseClient<Database> {
   }
   return supabase;
 }
+
+let realtimeChannelSeq = 0;
+
+/**
+ * Generates a unique channel topic per hook subscription so concurrent hook
+ * consumers and React StrictMode double-mounts never collide on `.on()` after `.subscribe()`.
+ */
+export function nextRealtimeChannelName(prefix: string): string {
+  realtimeChannelSeq += 1;
+  return `${prefix}-${realtimeChannelSeq}`;
+}

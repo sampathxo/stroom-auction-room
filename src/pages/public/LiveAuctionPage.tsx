@@ -11,11 +11,11 @@ import { Link } from 'react-router-dom';
 import { BidTicker } from '../../components/auction/BidTicker';
 import { LiveStageCard } from '../../components/auction/LiveStageCard';
 import { SetProgressTracker } from '../../components/auction/SetProgressTracker';
-import { FirebaseConfigNotice } from '../../components/common/FirebaseConfigNotice';
+import { SupabaseConfigNotice } from '../../components/common/SupabaseConfigNotice';
 import { LoadingScreen } from '../../components/common/LoadingScreen';
 import { PointsBadge, RoleBadge } from '../../components/common/StatusBadge';
 import { TeamLogo } from '../../components/common/TeamLogo';
-import { isFirebaseConfigured } from '../../firebase/config';
+import { isSupabaseConfigured } from '../../lib/supabase';
 import { useAuctionRoom } from '../../hooks/useAuctionRoom';
 import { useBids } from '../../hooks/useBids';
 import { usePlayers } from '../../hooks/usePlayers';
@@ -87,8 +87,8 @@ export function LiveAuctionPage() {
       .slice(0, 6);
   }, [players, activeSet]);
 
-  if (!isFirebaseConfigured) {
-    return <FirebaseConfigNotice />;
+  if (!isSupabaseConfigured) {
+    return <SupabaseConfigNotice />;
   }
 
   if (roomLoading || teamsLoading || playersLoading) {

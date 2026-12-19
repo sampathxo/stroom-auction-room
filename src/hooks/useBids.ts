@@ -1,7 +1,10 @@
-import { collection, limit, onSnapshot, orderBy, query } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
-import { COLLECTIONS } from '../firebase/collections';
-import { getFirebaseServices, isFirebaseConfigured } from '../firebase/config';
+import {
+  getSupabaseClient,
+  isSupabaseConfigured,
+  nextRealtimeChannelName,
+} from '../lib/supabase';
+import { mapAuctionHistoryRow } from '../lib/supabaseMappers';
 import type { AuctionHistoryRecord } from '../types';
 
 interface UseBidsResult {
@@ -12,42 +15,52 @@ interface UseBidsResult {
 
 export function useBids(maxItems = 40): UseBidsResult {
   const [bids, setBids] = useState<AuctionHistoryRecord[]>([]);
-  const [loading, setLoading] = useState<boolean>(isFirebaseConfigured);
+  const [loading, setLoading] = useState<boolean>(isSupabaseConfigured);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!isFirebaseConfigured) {
+    if (!isSupabaseConfigured) {
       return;
     }
 
-    const { db } = getFirebaseServices();
-    const q = query(
-      collection(db, COLLECTIONS.AUCTION_HISTORY),
-      orderBy('createdAt', 'desc'),
-      limit(maxItems)
-    );
+    const supabase = getSupabaseClient();
+    let active = true;
 
-    const unsubscribe = onSnapshot(
-      q,
-      (snap) => {
-        const items = snap.docs.map(
-          (d) =>
-            ({
-              id: d.id,
-              ...(d.data() as Omit<AuctionHistoryRecord, 'id'>),
-            }) as AuctionHistoryRecord
-        );
-        setBids(items);
-        setError(null);
+    const loadBids = async () => {
+      const { data, error: queryError } = await supabase
+        .from('auction_history')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(maxItems);
+
+      if (!active) return;
+      if (queryError) {
+        setError(queryError.message);
         setLoading(false);
-      },
-      (err) => {
-        setError(err.message);
-        setLoading(false);
+        return;
       }
-    );
+      setBids((data ?? []).map(mapAuctionHistoryRow));
+      setError(null);
+      setLoading(false);
+    };
 
-    return () => unsubscribe();
+    void loadBids();
+
+    const channel = supabase
+      .channel(nextRealtimeChannelName(`stroom-history-realtime-${maxItems}`))
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'auction_history' },
+        () => {
+          void loadBids();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      active = false;
+      void supabase.removeChannel(channel);
+    };
   }, [maxItems]);
 
   return { bids, loading, error };

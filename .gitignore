@@ -12,11 +12,13 @@ dist
 dist-ssr
 *.local
 .env
+.env.local
 .env.*
 !.env.example
 .firebase
 functions/node_modules
 functions/lib
+supabase/.temp/
 
 # Editor directories and files
 .vscode/*

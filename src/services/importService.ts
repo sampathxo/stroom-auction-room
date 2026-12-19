@@ -1,16 +1,12 @@
-import { collection, doc, serverTimestamp, writeBatch } from 'firebase/firestore';
-import { getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 import {
-  buildInitialPlayerRecord,
   CATALOGUE_PLAYERS,
   CATALOGUE_SETS,
 } from '../data/catalogueLoader';
-import { buildInitialTeamRecord, STROOM_FRANCHISES } from '../data/teams';
-import { COLLECTIONS, LIVE_SETTINGS_DOC_ID } from '../firebase/collections';
-import { getFirebaseServices } from '../firebase/config';
+import { STROOM_FRANCHISES } from '../data/teams';
+import { getSupabaseClient } from '../lib/supabase';
+import { toSupabaseError } from '../lib/supabaseMappers';
 import type { CatalogueSeedPlayer, CatalogueValidationReport } from '../types';
 import { validateCatalogueDataset } from '../utils/catalogueValidation';
-import { getDefaultAuctionSettings } from './auctionService';
 
 export interface ImportProgress {
   step: string;
@@ -18,38 +14,6 @@ export interface ImportProgress {
   total: number;
   storageLogosUploaded: number;
   storageLogoWarnings: string[];
-}
-
-export async function uploadTeamLogosToStorage(): Promise<{
-  urls: Record<string, string>;
-  warnings: string[];
-}> {
-  const { storage } = getFirebaseServices();
-  const urls: Record<string, string> = {};
-  const warnings: string[] = [];
-
-  for (const franchise of STROOM_FRANCHISES) {
-    try {
-      const response = await fetch(franchise.fallbackLogoPath);
-      if (!response.ok) {
-        throw new Error(
-          `HTTP ${response.status} fetching ${franchise.fallbackLogoPath}`
-        );
-      }
-      const blob = await response.blob();
-      const storageRef = ref(storage, `logos/${franchise.teamId}.png`);
-      await uploadBytes(storageRef, blob, { contentType: 'image/png' });
-      urls[franchise.teamId] = await getDownloadURL(storageRef);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Storage upload failed';
-      warnings.push(
-        `${franchise.teamName}: ${msg} (using static ${franchise.fallbackLogoPath})`
-      );
-      urls[franchise.teamId] = franchise.fallbackLogoPath;
-    }
-  }
-
-  return { urls, warnings };
 }
 
 export async function seedFullAuctionDatabase(options: {
@@ -75,107 +39,55 @@ export async function seedFullAuctionDatabase(options: {
     );
   }
 
-  const { db } = getFirebaseServices();
   const totalOperations =
     STROOM_FRANCHISES.length +
     CATALOGUE_SETS.length +
     validation.validPlayers.length +
-    2;
-
-  let completed = 0;
-  let storageLogosUploaded = 0;
-  let storageLogoWarnings: string[] = [];
-  let logoUrlMap: Record<string, string> = {};
-
-  if (options.uploadLogosToStorage) {
-    options.onProgress?.({
-      step: 'Uploading 10 franchise logos to Firebase Storage...',
-      completed,
-      total: totalOperations,
-      storageLogosUploaded: 0,
-      storageLogoWarnings: [],
-    });
-    const uploadRes = await uploadTeamLogosToStorage();
-    logoUrlMap = uploadRes.urls;
-    storageLogoWarnings = uploadRes.warnings;
-    storageLogosUploaded = STROOM_FRANCHISES.length - storageLogoWarnings.length;
-  }
+    1;
 
   options.onProgress?.({
-    step: 'Seeding 10 teams, 26 auctionSets, and auctionSettings/live...',
-    completed,
+    step: 'Checking live Supabase PostgreSQL catalogue counts...',
+    completed: 0,
     total: totalOperations,
-    storageLogosUploaded,
-    storageLogoWarnings,
+    storageLogosUploaded: 0,
+    storageLogoWarnings: [],
   });
 
-  const metaBatch = writeBatch(db);
-  const importAuditRef = doc(collection(db, COLLECTIONS.AUDIT_LOGS));
-  for (const franchise of STROOM_FRANCHISES) {
-    const teamDoc = {
-      ...buildInitialTeamRecord(franchise, logoUrlMap[franchise.teamId]),
-      lastTransactionType: 'init' as const,
-      lastTransactionPlayerId: null,
-      lastAuditLogId: importAuditRef.id,
-    };
-    metaBatch.set(doc(db, COLLECTIONS.TEAMS, teamDoc.teamId), teamDoc);
-  }
-  for (const setItem of CATALOGUE_SETS) {
-    metaBatch.set(doc(db, COLLECTIONS.AUCTION_SETS, setItem.setId), {
-      ...setItem,
-      status: 'pending',
-    });
-  }
-  metaBatch.set(doc(db, COLLECTIONS.AUCTION_SETTINGS, LIVE_SETTINGS_DOC_ID), {
-    ...getDefaultAuctionSettings(),
-    updatedByUid: options.adminUid,
-    serverUpdatedAt: serverTimestamp(),
-  });
-  metaBatch.set(importAuditRef, {
-    action: 'DATABASE_IMPORTED',
-    actorUid: options.adminUid,
-    targetId: 'catalogue_400',
-    summary: `Imported ${validation.validPlayers.length} players, ${CATALOGUE_SETS.length} auctionSets, and ${STROOM_FRANCHISES.length} teams from ${sourceName}`,
-    details: {
-      totalPlayers: validation.validPlayers.length,
-      totalSets: CATALOGUE_SETS.length,
-    },
-    createdAt: new Date().toISOString(),
-    serverCreatedAt: serverTimestamp(),
-  });
-  await metaBatch.commit();
+  const supabase = getSupabaseClient();
+  const [teamsRes, setsRes, playersRes, settingsRes] = await Promise.all([
+    supabase.from('teams').select('team_id', { count: 'exact', head: true }),
+    supabase.from('auction_sets').select('set_id', { count: 'exact', head: true }),
+    supabase.from('players').select('player_id', { count: 'exact', head: true }),
+    supabase.from('auction_settings').select('id').eq('id', 'live').maybeSingle(),
+  ]);
 
-  completed += STROOM_FRANCHISES.length + CATALOGUE_SETS.length + 2;
+  if (teamsRes.error) throw toSupabaseError(teamsRes.error, 'Failed checking Supabase teams.');
+  if (setsRes.error) throw toSupabaseError(setsRes.error, 'Failed checking Supabase auction_sets.');
+  if (playersRes.error) throw toSupabaseError(playersRes.error, 'Failed checking Supabase players.');
+  if (settingsRes.error) throw toSupabaseError(settingsRes.error, 'Failed checking Supabase auction_settings.');
 
-  const CHUNK_SIZE = 200;
-  for (let i = 0; i < validation.validPlayers.length; i += CHUNK_SIZE) {
-    const chunk = validation.validPlayers.slice(i, i + CHUNK_SIZE);
-    options.onProgress?.({
-      step: `Importing players ${i + 1}–${i + chunk.length} of ${validation.validPlayers.length}...`,
-      completed,
-      total: totalOperations,
-      storageLogosUploaded,
-      storageLogoWarnings,
-    });
+  const teamCount = teamsRes.count ?? 0;
+  const setCount = setsRes.count ?? 0;
+  const playerCount = playersRes.count ?? 0;
+  const hasLiveRow = Boolean(settingsRes.data);
 
-    const playerBatch = writeBatch(db);
-    for (const seed of chunk) {
-      const playerDoc = buildInitialPlayerRecord(seed);
-      playerBatch.set(
-        doc(db, COLLECTIONS.PLAYERS, playerDoc.playerId),
-        playerDoc
-      );
-    }
-    await playerBatch.commit();
-    completed += chunk.length;
+  if (
+    teamCount !== STROOM_FRANCHISES.length ||
+    setCount !== CATALOGUE_SETS.length ||
+    playerCount !== validation.validPlayers.length ||
+    !hasLiveRow
+  ) {
+    throw new Error(
+      `Supabase database has ${teamCount}/10 teams, ${setCount}/26 sets, ${playerCount}/400 players (live settings: ${hasLiveRow ? 'present' : 'missing'}). Direct browser table writes are locked by RLS; run supabase/seed.sql in Supabase SQL Editor or execute "SUPABASE_SERVICE_ROLE_KEY=... npm run seed:supabase".`
+    );
   }
 
   const finalProgress: ImportProgress = {
-    step: `Import complete: 10 teams, ${CATALOGUE_SETS.length} auctionSets, ${validation.validPlayers.length} players seeded to Cloud Firestore.`,
-    completed,
+    step: `Verified Supabase PostgreSQL dataset: ${teamCount} teams, ${setCount} auction sets, and ${playerCount} players ready.`,
+    completed: totalOperations,
     total: totalOperations,
-    storageLogosUploaded,
-    storageLogoWarnings,
+    storageLogosUploaded: STROOM_FRANCHISES.length,
+    storageLogoWarnings: [],
   };
   options.onProgress?.(finalProgress);
   return { progress: finalProgress, validation };

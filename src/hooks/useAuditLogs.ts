@@ -1,7 +1,10 @@
-import { collection, limit, onSnapshot, orderBy, query } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
-import { COLLECTIONS } from '../firebase/collections';
-import { getFirebaseServices, isFirebaseConfigured } from '../firebase/config';
+import {
+  getSupabaseClient,
+  isSupabaseConfigured,
+  nextRealtimeChannelName,
+} from '../lib/supabase';
+import { mapAuditLogRow } from '../lib/supabaseMappers';
 import type { AuditLogRecord } from '../types';
 
 interface UseAuditLogsResult {
@@ -12,42 +15,52 @@ interface UseAuditLogsResult {
 
 export function useAuditLogs(maxItems = 100): UseAuditLogsResult {
   const [logs, setLogs] = useState<AuditLogRecord[]>([]);
-  const [loading, setLoading] = useState<boolean>(isFirebaseConfigured);
+  const [loading, setLoading] = useState<boolean>(isSupabaseConfigured);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!isFirebaseConfigured) {
+    if (!isSupabaseConfigured) {
       return;
     }
 
-    const { db } = getFirebaseServices();
-    const q = query(
-      collection(db, COLLECTIONS.AUDIT_LOGS),
-      orderBy('createdAt', 'desc'),
-      limit(maxItems)
-    );
+    const supabase = getSupabaseClient();
+    let active = true;
 
-    const unsubscribe = onSnapshot(
-      q,
-      (snap) => {
-        const items = snap.docs.map(
-          (d) =>
-            ({
-              id: d.id,
-              ...(d.data() as Omit<AuditLogRecord, 'id'>),
-            }) as AuditLogRecord
-        );
-        setLogs(items);
-        setError(null);
+    const loadLogs = async () => {
+      const { data, error: queryError } = await supabase
+        .from('audit_logs')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(maxItems);
+
+      if (!active) return;
+      if (queryError) {
+        setError(queryError.message);
         setLoading(false);
-      },
-      (err) => {
-        setError(err.message);
-        setLoading(false);
+        return;
       }
-    );
+      setLogs((data ?? []).map(mapAuditLogRow));
+      setError(null);
+      setLoading(false);
+    };
 
-    return () => unsubscribe();
+    void loadLogs();
+
+    const channel = supabase
+      .channel(nextRealtimeChannelName(`stroom-audit-realtime-${maxItems}`))
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'audit_logs' },
+        () => {
+          void loadLogs();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      active = false;
+      void supabase.removeChannel(channel);
+    };
   }, [maxItems]);
 
   return { logs, loading, error };

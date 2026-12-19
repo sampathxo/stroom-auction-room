@@ -1,39 +1,48 @@
-import {
-  onAuthStateChanged,
-  signInWithEmailAndPassword,
-  signOut,
-  type Unsubscribe,
-} from 'firebase/auth';
-import { doc, getDoc } from 'firebase/firestore';
-import { COLLECTIONS } from '../firebase/collections';
-import { getFirebaseServices, isFirebaseConfigured } from '../firebase/config';
-import type { UserProfile } from '../types';
+import { getSupabaseClient, isSupabaseConfigured } from '../lib/supabase';
 
 export async function verifyAdminRecord(uid: string): Promise<boolean> {
-  if (!isFirebaseConfigured) return false;
-  const { db } = getFirebaseServices();
-  const userSnap = await getDoc(doc(db, COLLECTIONS.USERS, uid));
-  if (!userSnap.exists()) return false;
-  const profile = userSnap.data() as Partial<UserProfile>;
-  return profile.role === 'admin';
+  if (!isSupabaseConfigured || !uid) return false;
+  const supabase = getSupabaseClient();
+  const { data, error } = await supabase
+    .from('users')
+    .select('role')
+    .eq('id', uid)
+    .maybeSingle();
+
+  if (error || !data) return false;
+  return data.role === 'admin';
 }
 
 export async function loginAdmin(email: string, password: string): Promise<void> {
-  const { auth } = getFirebaseServices();
-  const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
-  const isAdmin = await verifyAdminRecord(credential.user.uid);
+  const supabase = getSupabaseClient();
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: email.trim(),
+    password,
+  });
+  if (error) {
+    throw new Error(error.message);
+  }
+  const user = data.user;
+  if (!user) {
+    throw new Error('Authentication succeeded without a user session.');
+  }
+
+  const isAdmin = await verifyAdminRecord(user.id);
   if (!isAdmin) {
-    await signOut(auth);
+    await supabase.auth.signOut();
     throw new Error(
-      `Account authenticated (${credential.user.email}), but UID "${credential.user.uid}" does not have role="admin" in Firestore collection "users/${credential.user.uid}".`
+      `Account authenticated (${user.email ?? user.id}), but UID "${user.id}" does not have role="admin" in public.users.`
     );
   }
 }
 
 export async function logoutAdmin(): Promise<void> {
-  if (!isFirebaseConfigured) return;
-  const { auth } = getFirebaseServices();
-  await signOut(auth);
+  if (!isSupabaseConfigured) return;
+  const supabase = getSupabaseClient();
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    throw new Error(error.message);
+  }
 }
 
 export function subscribeToAuthState(
@@ -43,37 +52,60 @@ export function subscribeToAuthState(
     isAdmin: boolean;
     error: string | null;
   }) => void
-): Unsubscribe {
-  if (!isFirebaseConfigured) {
+): () => void {
+  if (!isSupabaseConfigured) {
     callback({ uid: null, email: null, isAdmin: false, error: null });
     return () => {};
   }
 
-  const { auth } = getFirebaseServices();
-  return onAuthStateChanged(auth, async (user) => {
+  const supabase = getSupabaseClient();
+  let disposed = false;
+
+  const resolveUser = async (user: { id: string; email?: string | null } | null) => {
+    if (disposed) return;
     if (!user) {
       callback({ uid: null, email: null, isAdmin: false, error: null });
       return;
     }
     try {
-      const isAdmin = await verifyAdminRecord(user.uid);
+      const isAdmin = await verifyAdminRecord(user.id);
+      if (disposed) return;
       callback({
-        uid: user.uid,
-        email: user.email,
+        uid: user.id,
+        email: user.email ?? null,
         isAdmin,
         error: isAdmin
           ? null
-          : `Signed in as ${user.email ?? user.uid}, but missing admin role in users/${user.uid}.`,
+          : `Signed in as ${user.email ?? user.id}, but missing admin role in public.users.`,
       });
     } catch (err) {
+      if (disposed) return;
       const message =
         err instanceof Error ? err.message : 'Failed to verify admin permissions.';
       callback({
-        uid: user.uid,
-        email: user.email,
+        uid: user.id,
+        email: user.email ?? null,
         isAdmin: false,
         error: message,
       });
     }
+  };
+
+  void supabase.auth.getSession().then(({ data, error }) => {
+    if (disposed) return;
+    if (error) {
+      callback({ uid: null, email: null, isAdmin: false, error: error.message });
+      return;
+    }
+    void resolveUser(data.session?.user ?? null);
   });
+
+  const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+    void resolveUser(session?.user ?? null);
+  });
+
+  return () => {
+    disposed = true;
+    listener.subscription.unsubscribe();
+  };
 }

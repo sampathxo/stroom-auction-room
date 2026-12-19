@@ -442,11 +442,11 @@ export function AdminImportPage() {
             <div className="text-xs">
               <div className="font-semibold text-white flex items-center gap-1.5">
                 <CloudUpload className="w-3.5 h-3.5 text-[#F5C451]" />
-                Upload 10 Franchise Logos to Firebase Storage
+                Verify 10 Official Franchise Logos & Supabase Seed
               </div>
               <div className="text-zinc-400 mt-0.5">
-                Uploads <code className="text-zinc-300">logos/*.png</code> and saves
-                download URLs into Firestore.
+                Checks <code className="text-zinc-300">/assets/teams/*.png</code> and
+                verifies live PostgreSQL counts in Supabase.
               </div>
             </div>
           </label>

@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import { FirebaseConfigNotice } from '../../components/common/FirebaseConfigNotice';
+import { SupabaseConfigNotice } from '../../components/common/SupabaseConfigNotice';
 import { LoadingScreen } from '../../components/common/LoadingScreen';
 import { TeamLogo } from '../../components/common/TeamLogo';
 import { CATALOGUE_COUNTRIES } from '../../components/players/playerFilters';
 import { PlayerTable } from '../../components/players/PlayerTable';
 import { SquadComplianceMeter } from '../../components/teams/SquadComplianceMeter';
-import { isFirebaseConfigured } from '../../firebase/config';
+import { isSupabaseConfigured } from '../../lib/supabase';
 import { usePlayers } from '../../hooks/usePlayers';
 import { useTeams } from '../../hooks/useTeams';
 import type { PlayerRole } from '../../types';
@@ -44,7 +44,7 @@ export function TeamDetailPage() {
     [squad, roleFilter, countryFilter]
   );
 
-  if (!isFirebaseConfigured) return <FirebaseConfigNotice />;
+  if (!isSupabaseConfigured) return <SupabaseConfigNotice />;
   if (teamsLoading || playersLoading) {
     return <LoadingScreen label="Loading Franchise Roster..." />;
   }

@@ -1,14 +1,14 @@
-import { FirebaseConfigNotice } from '../../components/common/FirebaseConfigNotice';
+import { SupabaseConfigNotice } from '../../components/common/SupabaseConfigNotice';
 import { LoadingScreen } from '../../components/common/LoadingScreen';
 import { TeamCard } from '../../components/teams/TeamCard';
-import { isFirebaseConfigured } from '../../firebase/config';
+import { isSupabaseConfigured } from '../../lib/supabase';
 import { useTeams } from '../../hooks/useTeams';
 import { formatInr } from '../../utils/currency';
 
 export function TeamsPage() {
   const { teams, loading, error } = useTeams();
 
-  if (!isFirebaseConfigured) return <FirebaseConfigNotice />;
+  if (!isSupabaseConfigured) return <SupabaseConfigNotice />;
   if (loading) return <LoadingScreen label="Loading 10 STROOM Franchises..." />;
   if (error) {
     return (

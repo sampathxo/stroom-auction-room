@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { FirebaseConfigNotice } from '../../components/common/FirebaseConfigNotice';
+import { SupabaseConfigNotice } from '../../components/common/SupabaseConfigNotice';
 import { LoadingScreen } from '../../components/common/LoadingScreen';
 import { PlayerFilterBar } from '../../components/players/PlayerFilterBar';
 import {
@@ -7,7 +7,7 @@ import {
   type PlayerFilters,
 } from '../../components/players/playerFilters';
 import { PlayerTable } from '../../components/players/PlayerTable';
-import { isFirebaseConfigured } from '../../firebase/config';
+import { isSupabaseConfigured } from '../../lib/supabase';
 import { usePlayers } from '../../hooks/usePlayers';
 import { useSets } from '../../hooks/useSets';
 
@@ -49,7 +49,7 @@ export function PlayersCataloguePage() {
     [filtered, safePage]
   );
 
-  if (!isFirebaseConfigured) return <FirebaseConfigNotice />;
+  if (!isSupabaseConfigured) return <SupabaseConfigNotice />;
   if (loading) return <LoadingScreen label="Loading 400-Player Master Catalogue..." />;
   if (error) {
     return (

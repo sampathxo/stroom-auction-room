@@ -1,7 +1,10 @@
-import { collection, onSnapshot, orderBy, query } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
-import { COLLECTIONS } from '../firebase/collections';
-import { getFirebaseServices, isFirebaseConfigured } from '../firebase/config';
+import {
+  getSupabaseClient,
+  isSupabaseConfigured,
+  nextRealtimeChannelName,
+} from '../lib/supabase';
+import { mapAuctionSetRow } from '../lib/supabaseMappers';
 import type { AuctionSet } from '../types';
 
 interface UseSetsResult {
@@ -12,34 +15,51 @@ interface UseSetsResult {
 
 export function useSets(): UseSetsResult {
   const [sets, setSets] = useState<AuctionSet[]>([]);
-  const [loading, setLoading] = useState<boolean>(isFirebaseConfigured);
+  const [loading, setLoading] = useState<boolean>(isSupabaseConfigured);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!isFirebaseConfigured) {
+    if (!isSupabaseConfigured) {
       return;
     }
 
-    const { db } = getFirebaseServices();
-    const q = query(
-      collection(db, COLLECTIONS.AUCTION_SETS),
-      orderBy('order', 'asc')
-    );
+    const supabase = getSupabaseClient();
+    let active = true;
 
-    const unsubscribe = onSnapshot(
-      q,
-      (snap) => {
-        setSets(snap.docs.map((d) => d.data() as AuctionSet));
-        setError(null);
+    const loadSets = async () => {
+      const { data, error: queryError } = await supabase
+        .from('auction_sets')
+        .select('*')
+        .order('set_order', { ascending: true });
+
+      if (!active) return;
+      if (queryError) {
+        setError(queryError.message);
         setLoading(false);
-      },
-      (err) => {
-        setError(err.message);
-        setLoading(false);
+        return;
       }
-    );
+      setSets((data ?? []).map(mapAuctionSetRow));
+      setError(null);
+      setLoading(false);
+    };
 
-    return () => unsubscribe();
+    void loadSets();
+
+    const channel = supabase
+      .channel(nextRealtimeChannelName('stroom-sets-realtime'))
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'auction_sets' },
+        () => {
+          void loadSets();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      active = false;
+      void supabase.removeChannel(channel);
+    };
   }, []);
 
   return { sets, loading, error };

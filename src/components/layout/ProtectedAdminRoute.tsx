@@ -1,18 +1,18 @@
 import type { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { isFirebaseConfigured } from '../../firebase/config';
+import { isSupabaseConfigured } from '../../lib/supabase';
 import { useAuth } from '../../hooks/useAuth';
-import { FirebaseConfigNotice } from '../common/FirebaseConfigNotice';
+import { SupabaseConfigNotice } from '../common/SupabaseConfigNotice';
 import { LoadingScreen } from '../common/LoadingScreen';
 
 export function ProtectedAdminRoute({ children }: { children: ReactNode }) {
   const { loading, uid, isAdmin } = useAuth();
   const location = useLocation();
 
-  if (!isFirebaseConfigured) {
+  if (!isSupabaseConfigured) {
     return (
       <div className="min-h-screen bg-[#090A0D]">
-        <FirebaseConfigNotice />
+        <SupabaseConfigNotice />
       </div>
     );
   }

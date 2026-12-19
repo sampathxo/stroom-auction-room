@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
 import { CheckCircle2, Clock, Users, XCircle } from 'lucide-react';
-import { FirebaseConfigNotice } from '../../components/common/FirebaseConfigNotice';
+import { SupabaseConfigNotice } from '../../components/common/SupabaseConfigNotice';
 import { LoadingScreen } from '../../components/common/LoadingScreen';
 import { TeamLogo } from '../../components/common/TeamLogo';
 import { CATALOGUE_COUNTRIES } from '../../components/players/playerFilters';
 import { PlayerTable } from '../../components/players/PlayerTable';
-import { isFirebaseConfigured } from '../../firebase/config';
+import { isSupabaseConfigured } from '../../lib/supabase';
 import { useBids } from '../../hooks/useBids';
 import { usePlayers } from '../../hooks/usePlayers';
 import { useTeams } from '../../hooks/useTeams';
@@ -53,7 +53,7 @@ export function PublicResultsPage() {
     };
   }, [players, roleFilter, countryFilter]);
 
-  if (!isFirebaseConfigured) return <FirebaseConfigNotice />;
+  if (!isSupabaseConfigured) return <SupabaseConfigNotice />;
   if (playersLoading || teamsLoading || bidsLoading) {
     return <LoadingScreen label="Loading Public Auction Results..." />;
   }
