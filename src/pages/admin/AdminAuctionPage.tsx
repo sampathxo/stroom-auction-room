@@ -9,6 +9,7 @@ import {
   Play,
   PlayCircle,
   RotateCcw,
+  Shuffle,
   Sparkles,
 } from 'lucide-react';
 import { BidControlPad } from '../../components/admin/BidControlPad';
@@ -74,6 +75,7 @@ export function AdminAuctionPage() {
   const [sellModalPlayer, setSellModalPlayer] = useState<Player | null>(null);
   const [reverseModalPlayer, setReverseModalPlayer] = useState<Player | null>(null);
   const [showReopenModal, setShowReopenModal] = useState(false);
+  const [selectedSetOverride, setSelectedSetOverride] = useState<string | null>(null);
 
   const allSetsProgress = useMemo(
     () => computeAllSetsProgress(sets, players),
@@ -82,7 +84,7 @@ export function AdminAuctionPage() {
 
   const roomSetId = room?.currentSetId ?? null;
 
-  const activeSetId = useMemo(() => {
+  const defaultActiveSetId = useMemo(() => {
     if (roomSetId && sets.some((s) => s.setId === roomSetId)) {
       return roomSetId;
     }
@@ -90,6 +92,11 @@ export function AdminAuctionPage() {
     if (active) return active.setId;
     return sets[0]?.setId ?? 'M1';
   }, [roomSetId, sets]);
+
+  const activeSetId =
+    selectedSetOverride && sets.some((s) => s.setId === selectedSetOverride)
+      ? selectedSetOverride
+      : defaultActiveSetId;
 
   const activeSetProgress = useMemo(
     () => allSetsProgress.find((s) => s.set.setId === activeSetId) ?? null,
@@ -147,6 +154,20 @@ export function AdminAuctionPage() {
   const isSetInitializedInRoom = Boolean(room?.currentSetId);
   const allPlayersResolvedInActiveSet = Boolean(activeSetProgress?.allResolved);
 
+  const randomEligiblePlayers = useMemo(() => {
+    const inActiveSet = activeSetPlayers.filter(
+      (p) =>
+        (p.status === 'available' || p.status === 'live') &&
+        p.playerId !== currentPlayerId
+    );
+    if (inActiveSet.length > 0) return inActiveSet;
+    return players.filter(
+      (p) =>
+        (p.status === 'available' || p.status === 'live') &&
+        p.playerId !== currentPlayerId
+    );
+  }, [activeSetPlayers, players, currentPlayerId]);
+
   const nextBidInRupees = useMemo(() => {
     if (customBidLakhs.trim() !== '' && Number(customBidLakhs) > 0) {
       return lakhsToRupees(Number(customBidLakhs));
@@ -176,8 +197,23 @@ export function AdminAuctionPage() {
     }
   }
 
+  async function handlePickRandomPlayer(): Promise<void> {
+    if (randomEligiblePlayers.length === 0) return;
+    const chosen =
+      randomEligiblePlayers[
+        Math.floor(Math.random() * randomEligiblePlayers.length)
+      ];
+    await runAction(async () => {
+      await bringPlayerToStage(chosen.playerId, uid!);
+      setSelectedSetOverride(null);
+      setSelectedIncrementRupees(
+        getStandardIncrementRupees(chosen.basePriceInRupees)
+      );
+    }, `Randomly staged #${chosen.setOrder} ${chosen.name} (${chosen.setId}).`);
+  }
+
   if (roomLoading || teamsLoading || playersLoading || setsLoading) {
-    return <LoadingScreen label="Restoring Live Auction Progress from Firestore..." />;
+    return <LoadingScreen label="Restoring Live Auction Progress from Supabase..." />;
   }
 
   if (teams.length === 0 || players.length === 0) {
@@ -260,6 +296,29 @@ export function AdminAuctionPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            <select
+              aria-label="Browse auction set"
+              value={activeSetId}
+              onChange={(e) => setSelectedSetOverride(e.target.value)}
+              className="px-3 py-2 rounded-xl bg-[#0B0D12] border border-white/15 text-xs font-semibold text-white focus:outline-none focus:border-[#D4AF37]"
+            >
+              {sets.map((s) => (
+                <option key={s.setId} value={s.setId}>
+                  #{s.order} {s.setId} — {s.name.split('—')[0]?.trim()}
+                </option>
+              ))}
+            </select>
+
+            <button
+              type="button"
+              disabled={busy || isPaused || randomEligiblePlayers.length === 0}
+              onClick={handlePickRandomPlayer}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#D4AF37]/40 bg-[#D4AF37]/15 text-[#F5C451] text-xs font-bold uppercase tracking-wider hover:bg-[#D4AF37]/25 disabled:opacity-40 cursor-pointer"
+            >
+              <Shuffle className="w-3.5 h-3.5" />
+              Random Player
+            </button>
+
             <button
               type="button"
               disabled={busy}
@@ -287,10 +346,10 @@ export function AdminAuctionPage() {
                 type="button"
                 disabled={busy || isPaused}
                 onClick={() =>
-                  runAction(
-                    () => activateAuctionSet(activeSetId, uid!),
-                    `Started set ${activeSetId}.`
-                  )
+                  runAction(async () => {
+                    await activateAuctionSet(activeSetId, uid!);
+                    setSelectedSetOverride(null);
+                  }, `Started set ${activeSetId}.`)
                 }
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5C451] text-[#090A0D] font-bold text-xs uppercase tracking-wider hover:brightness-110 disabled:opacity-40 cursor-pointer"
               >
@@ -307,6 +366,7 @@ export function AdminAuctionPage() {
                   onClick={() =>
                     runAction(async () => {
                       await bringPlayerToStage(nextUnfinishedPlayer.playerId, uid!);
+                      setSelectedSetOverride(null);
                       setSelectedIncrementRupees(
                         getStandardIncrementRupees(
                           nextUnfinishedPlayer.basePriceInRupees
@@ -330,6 +390,7 @@ export function AdminAuctionPage() {
                   onClick={() =>
                     runAction(async () => {
                       const nextId = await advanceToNextSet(activeSetId, uid!);
+                      setSelectedSetOverride(null);
                       setActionSuccess(
                         nextOrderedSet
                           ? `Set ${activeSetId} completed. Advanced to ${nextId}.`
@@ -416,12 +477,8 @@ export function AdminAuctionPage() {
                     <>
                       <button
                         type="button"
-                        disabled={busy || isPaused || !isNextInOrder}
-                        title={
-                          isNextInOrder
-                            ? 'Confirm SOLD to winning team'
-                            : `Resolve #${nextUnfinishedPlayer?.setOrder} ${nextUnfinishedPlayer?.name} first (no skipping)`
-                        }
+                        disabled={busy || isPaused}
+                        title="Confirm SOLD to winning team"
                         onClick={() => setSellModalPlayer(p)}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 text-[#090A0D] font-bold text-xs uppercase tracking-wider hover:brightness-110 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
                       >
@@ -431,7 +488,7 @@ export function AdminAuctionPage() {
 
                       <button
                         type="button"
-                        disabled={busy || isPaused || !isNextInOrder}
+                        disabled={busy || isPaused}
                         onClick={() =>
                           runAction(
                             () => markPlayerUnsoldDirect(p.playerId, uid!),
@@ -444,13 +501,14 @@ export function AdminAuctionPage() {
                         UNSOLD
                       </button>
 
-                      {!isCurrentStage && isNextInOrder && (
+                      {!isCurrentStage && (
                         <button
                           type="button"
                           disabled={busy || isPaused}
                           onClick={() =>
                             runAction(async () => {
                               await bringPlayerToStage(p.playerId, uid!);
+                              setSelectedSetOverride(null);
                               setSelectedIncrementRupees(
                                 getStandardIncrementRupees(p.basePriceInRupees)
                               );
@@ -463,6 +521,26 @@ export function AdminAuctionPage() {
                         </button>
                       )}
                     </>
+                  )}
+
+                  {p.status === 'unsold' && (
+                    <button
+                      type="button"
+                      disabled={busy || isPaused}
+                      onClick={() =>
+                        runAction(async () => {
+                          await bringPlayerToStage(p.playerId, uid!);
+                          setSelectedSetOverride(null);
+                          setSelectedIncrementRupees(
+                            getStandardIncrementRupees(p.basePriceInRupees)
+                          );
+                        }, `${p.name} re-staged from Unsold Pool.`)
+                      }
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#F5C451] text-xs font-semibold hover:bg-[#D4AF37]/25 disabled:opacity-40 cursor-pointer"
+                    >
+                      <PlayCircle className="w-3.5 h-3.5" />
+                      Re-Stage
+                    </button>
                   )}
 
                   {isSold && (

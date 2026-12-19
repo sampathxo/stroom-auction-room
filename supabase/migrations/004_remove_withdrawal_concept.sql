@@ -289,16 +289,16 @@ BEGIN
       RAISE EXCEPTION 'Auction is paused. Resume the auction before staging a player.' USING ERRCODE = 'P0001';
     END IF;
     IF v_settings.current_player_id IS NOT NULL
-       AND v_settings.current_player_id <> v_player.player_id
-       AND v_settings.auction_status = 'live' THEN
+       AND v_settings.current_player_id <> v_player.player_id THEN
       SELECT * INTO v_prev_player FROM public.players WHERE player_id = v_settings.current_player_id FOR UPDATE;
       IF FOUND AND v_prev_player.status = 'live' THEN
-        RAISE EXCEPTION 'Finish % (SOLD or UNSOLD) before staging another player.', v_prev_player.name
-          USING ERRCODE = 'P0001';
+        UPDATE public.players SET status = 'available' WHERE player_id = v_prev_player.player_id;
       END IF;
     END IF;
   END IF;
 
+  -- Ensure only the newly staged player holds 'live' status
+  UPDATE public.players SET status = 'available' WHERE status = 'live' AND player_id <> v_player.player_id;
   UPDATE public.players SET status = 'live' WHERE player_id = v_player.player_id;
   UPDATE public.auction_sets SET status = 'active' WHERE set_id = v_player.set_id;
 

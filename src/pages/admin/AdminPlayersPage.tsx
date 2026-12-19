@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { PlayCircle, RotateCcw } from 'lucide-react';
+import { Ban, Gavel, PlayCircle, RotateCcw, Shuffle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { SellPlayerModal } from '../../components/admin/SellPlayerModal';
 import { LoadingScreen } from '../../components/common/LoadingScreen';
 import { PlayerFilterBar } from '../../components/players/PlayerFilterBar';
 import {
@@ -11,8 +12,15 @@ import { PlayerTable } from '../../components/players/PlayerTable';
 import { useAuth } from '../../hooks/useAuth';
 import { usePlayers } from '../../hooks/usePlayers';
 import { useSets } from '../../hooks/useSets';
-import { bringPlayerToStage } from '../../services/auctionService';
+import { useTeams } from '../../hooks/useTeams';
+import {
+  bringPlayerToStage,
+  markPlayerUnsoldDirect,
+  sellPlayerDirect,
+} from '../../services/auctionService';
 import { reopenUnsoldPlayersForAcceleratedRound } from '../../services/playerService';
+import type { Player } from '../../types';
+import { formatInr } from '../../utils/currency';
 
 const PAGE_SIZE = 40;
 
@@ -20,12 +28,14 @@ export function AdminPlayersPage() {
   const { uid } = useAuth();
   const { players, loading } = usePlayers();
   const { sets } = useSets();
+  const { teams } = useTeams();
   const navigate = useNavigate();
 
   const [filters, setFilters] = useState<PlayerFilters>(INITIAL_PLAYER_FILTERS);
   const [page, setPage] = useState(1);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [sellModalPlayer, setSellModalPlayer] = useState<Player | null>(null);
 
   const filtered = useMemo(() => {
     const q = filters.search.trim().toLowerCase();
@@ -62,6 +72,14 @@ export function AdminPlayersPage() {
     [players]
   );
 
+  const randomEligibleInList = useMemo(
+    () =>
+      filtered.filter(
+        (p) => p.status === 'available' || p.status === 'unsold'
+      ),
+    [filtered]
+  );
+
   async function handleStagePlayer(playerId: string): Promise<void> {
     if (!uid) return;
     setBusy(true);
@@ -71,6 +89,29 @@ export function AdminPlayersPage() {
       navigate('/admin/auction');
     } catch (err) {
       setNotice(err instanceof Error ? err.message : 'Failed to stage player.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handlePickRandomFromList(): Promise<void> {
+    if (!uid || randomEligibleInList.length === 0) return;
+    const chosen =
+      randomEligibleInList[
+        Math.floor(Math.random() * randomEligibleInList.length)
+      ];
+    await handleStagePlayer(chosen.playerId);
+  }
+
+  async function handleMarkUnsold(player: Player): Promise<void> {
+    if (!uid) return;
+    setBusy(true);
+    setNotice(null);
+    try {
+      await markPlayerUnsoldDirect(player.playerId, uid);
+      setNotice(`${player.name} marked UNSOLD.`);
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Failed to mark player unsold.');
     } finally {
       setBusy(false);
     }
@@ -107,15 +148,27 @@ export function AdminPlayersPage() {
           </h1>
         </div>
 
-        <button
-          type="button"
-          disabled={busy || unsoldCount === 0}
-          onClick={handleAcceleratedRound}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-amber-500/40 bg-amber-500/15 text-amber-300 text-xs font-bold uppercase tracking-wider hover:bg-amber-500/25 disabled:opacity-40 cursor-pointer"
-        >
-          <RotateCcw className="w-4 h-4" />
-          Re-Open Unsold Pool ({unsoldCount})
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            disabled={busy || randomEligibleInList.length === 0}
+            onClick={handlePickRandomFromList}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#D4AF37]/40 bg-[#D4AF37]/15 text-[#F5C451] text-xs font-bold uppercase tracking-wider hover:bg-[#D4AF37]/25 disabled:opacity-40 cursor-pointer"
+          >
+            <Shuffle className="w-4 h-4" />
+            Random Pick ({randomEligibleInList.length})
+          </button>
+
+          <button
+            type="button"
+            disabled={busy || unsoldCount === 0}
+            onClick={handleAcceleratedRound}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-amber-500/40 bg-amber-500/15 text-amber-300 text-xs font-bold uppercase tracking-wider hover:bg-amber-500/25 disabled:opacity-40 cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4" />
+            Re-Open Unsold Pool ({unsoldCount})
+          </button>
+        </div>
       </div>
 
       {notice && (
@@ -137,19 +190,49 @@ export function AdminPlayersPage() {
 
       <PlayerTable
         players={pageItems}
-        renderActions={(player) =>
-          player.status === 'available' || player.status === 'unsold' ? (
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => handleStagePlayer(player.playerId)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#F5C451] text-xs font-semibold hover:bg-[#D4AF37]/25 cursor-pointer"
-            >
-              <PlayCircle className="w-3.5 h-3.5" />
-              Stage
-            </button>
-          ) : null
-        }
+        renderActions={(player) => {
+          const isEligible =
+            player.status === 'available' ||
+            player.status === 'live' ||
+            player.status === 'unsold';
+          if (!isEligible) return null;
+
+          return (
+            <div className="inline-flex flex-wrap items-center justify-end gap-1.5">
+              {(player.status === 'available' || player.status === 'live') && (
+                <>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => setSellModalPlayer(player)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-500 text-[#090A0D] text-xs font-bold uppercase tracking-wider hover:brightness-110 disabled:opacity-40 cursor-pointer"
+                  >
+                    <Gavel className="w-3.5 h-3.5" />
+                    SOLD
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => handleMarkUnsold(player)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-bold uppercase tracking-wider hover:bg-rose-500/25 disabled:opacity-40 cursor-pointer"
+                  >
+                    <Ban className="w-3.5 h-3.5" />
+                    UNSOLD
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => handleStagePlayer(player.playerId)}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#F5C451] text-xs font-semibold hover:bg-[#D4AF37]/25 disabled:opacity-40 cursor-pointer"
+              >
+                <PlayCircle className="w-3.5 h-3.5" />
+                Stage
+              </button>
+            </div>
+          );
+        }}
       />
 
       {totalPages > 1 && (
@@ -176,6 +259,38 @@ export function AdminPlayersPage() {
             </button>
           </div>
         </div>
+      )}
+
+      {sellModalPlayer && (
+        <SellPlayerModal
+          player={sellModalPlayer}
+          teams={teams}
+          initialTeamId={null}
+          initialPriceInRupees={sellModalPlayer.basePriceInRupees}
+          busy={busy}
+          onConfirmSold={async (teamId, finalPriceInRupees) => {
+            if (!uid) return;
+            setBusy(true);
+            setNotice(null);
+            try {
+              await sellPlayerDirect(
+                sellModalPlayer.playerId,
+                teamId,
+                finalPriceInRupees,
+                uid
+              );
+              setNotice(
+                `SOLD! ${sellModalPlayer.name} assigned for ${formatInr(finalPriceInRupees)}.`
+              );
+              setSellModalPlayer(null);
+            } catch (err) {
+              setNotice(err instanceof Error ? err.message : 'Sale failed.');
+            } finally {
+              setBusy(false);
+            }
+          }}
+          onClose={() => setSellModalPlayer(null)}
+        />
       )}
     </div>
   );
