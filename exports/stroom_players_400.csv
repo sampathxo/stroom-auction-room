@@ -1,0 +1,401 @@
+﻿id,globalIndex,serialInSet,setCode,setName,tier,name,points,role,country,nationalityClass,isOverseas,basePriceDisplay,basePriceInr,basePriceLakhs,matches,span,isPinnedDeccanLegend
+m1-01-virat-kohli,1,1,M1,Marquee Set 1 — All-Time Icons & Legends,Capped,Virat Kohli,10,Batsman,India,Indian,False,₹2.00 Cr,20000000,200,282,2008–26,False
+m1-02-sachin-tendulkar,2,2,M1,Marquee Set 1 — All-Time Icons & Legends,Capped,Sachin Tendulkar,10,Batsman,India,Indian,False,₹2.00 Cr,20000000,200,78,2008–13,False
+m1-03-ms-dhoni,3,3,M1,Marquee Set 1 — All-Time Icons & Legends,Capped,MS Dhoni,10,Wicketkeeper,India,Indian,False,₹2.00 Cr,20000000,200,277,2008–25,False
+m1-04-rohit-sharma,4,4,M1,Marquee Set 1 — All-Time Icons & Legends,Capped,Rohit Sharma,10,Batsman,India,Indian,False,₹2.00 Cr,20000000,200,281,2008–26,False
+m1-05-ab-de-villiers,5,5,M1,Marquee Set 1 — All-Time Icons & Legends,Capped,AB de Villiers,10,Wicketkeeper,South Africa,Overseas,True,₹2.00 Cr,20000000,200,184,2008–21,False
+m1-06-chris-gayle,6,6,M1,Marquee Set 1 — All-Time Icons & Legends,Capped,Chris Gayle,10,Batsman,West Indies,Overseas,True,₹2.00 Cr,20000000,200,141,2009–21,False
+m1-07-david-warner,7,7,M1,Marquee Set 1 — All-Time Icons & Legends,Capped,David Warner,10,Batsman,Australia,Overseas,True,₹2.00 Cr,20000000,200,185,2009–24,False
+m1-08-suresh-raina,8,8,M1,Marquee Set 1 — All-Time Icons & Legends,Capped,Suresh Raina,10,Batsman,India,Indian,False,₹2.00 Cr,20000000,200,204,2008–21,False
+m1-09-lasith-malinga,9,9,M1,Marquee Set 1 — All-Time Icons & Legends,Capped,Lasith Malinga,10,Bowler,Sri Lanka,Overseas,True,₹2.00 Cr,20000000,200,122,2009–19,False
+m1-10-sunil-narine,10,10,M1,Marquee Set 1 — All-Time Icons & Legends,Capped,Sunil Narine,10,All-Rounder,West Indies,Overseas,True,₹2.00 Cr,20000000,200,201,2012–26,False
+m1-11-ravindra-jadeja,11,11,M1,Marquee Set 1 — All-Time Icons & Legends,Capped,Ravindra Jadeja,10,All-Rounder,India,Indian,False,₹2.00 Cr,20000000,200,268,2008–26,False
+m1-12-adam-gilchrist,12,12,M1,Marquee Set 1 — All-Time Icons & Legends,Capped,Adam Gilchrist,9.5,Wicketkeeper,Australia,Overseas,True,₹2.00 Cr,20000000,200,80,2008–13,True
+m2-01-jasprit-bumrah,13,1,M2,Marquee Set 2 — Modern Superstars & Match-Winners,Capped,Jasprit Bumrah,10,Bowler,India,Indian,False,₹2.00 Cr,20000000,200,158,2013–26,False
+m2-02-yuzvendra-chahal,14,2,M2,Marquee Set 2 — Modern Superstars & Match-Winners,Capped,Yuzvendra Chahal,10,Bowler,India,Indian,False,₹2.00 Cr,20000000,200,189,2013–26,False
+m2-03-rashid-khan,15,3,M2,Marquee Set 2 — Modern Superstars & Match-Winners,Capped,Rashid Khan,10,Bowler,Afghanistan,Overseas,True,₹2.00 Cr,20000000,200,153,2017–26,False
+m2-04-hardik-pandya,16,4,M2,Marquee Set 2 — Modern Superstars & Match-Winners,Capped,Hardik Pandya,9,All-Rounder,India,Indian,False,₹1.50 Cr,15000000,150,163,2015–26,False
+m2-05-kl-rahul,17,5,M2,Marquee Set 2 — Modern Superstars & Match-Winners,Capped,KL Rahul,9,Wicketkeeper,India,Indian,False,₹1.50 Cr,15000000,150,160,2013–26,False
+m2-06-suryakumar-yadav,18,6,M2,Marquee Set 2 — Modern Superstars & Match-Winners,Capped,Suryakumar Yadav,9,Batsman,India,Indian,False,₹2.00 Cr,20000000,200,179,2012–26,False
+m2-07-andre-russell,19,7,M2,Marquee Set 2 — Modern Superstars & Match-Winners,Capped,Andre Russell,10,All-Rounder,West Indies,Overseas,True,₹2.00 Cr,20000000,200,139,2012–25,False
+m2-08-kieron-pollard,20,8,M2,Marquee Set 2 — Modern Superstars & Match-Winners,Capped,Kieron Pollard,10,All-Rounder,West Indies,Overseas,True,₹2.00 Cr,20000000,200,189,2010–22,False
+m2-09-shikhar-dhawan,21,9,M2,Marquee Set 2 — Modern Superstars & Match-Winners,Capped,Shikhar Dhawan,10,Batsman,India,Indian,False,₹2.00 Cr,20000000,200,223,2008–24,False
+m2-10-ravichandran-ashwin,22,10,M2,Marquee Set 2 — Modern Superstars & Match-Winners,Capped,Ravichandran Ashwin,10,Bowler,India,Indian,False,₹2.00 Cr,20000000,200,219,2009–25,False
+m2-11-bhuvneshwar-kumar,23,11,M2,Marquee Set 2 — Modern Superstars & Match-Winners,Capped,Bhuvneshwar Kumar,10,Bowler,India,Indian,False,₹2.00 Cr,20000000,200,206,2011–26,False
+m2-12-dwayne-bravo,24,12,M2,Marquee Set 2 — Modern Superstars & Match-Winners,Capped,Dwayne Bravo,10,All-Rounder,West Indies,Overseas,True,₹2.00 Cr,20000000,200,160,2008–22,False
+ba1-01-gautam-gambhir,25,1,BA1,Batsmen Set 1 — Capped Batters,Capped,Gautam Gambhir,10,Batsman,India,Indian,False,₹2.00 Cr,20000000,200,154,2008–18,False
+ba1-02-mohammad-kaif,26,2,BA1,Batsmen Set 1 — Capped Batters,Capped,Mohammad Kaif,9.5,Batsman,India,Indian,False,₹1.50 Cr,15000000,150,30,2008–12,False
+ba1-03-graeme-smith,27,3,BA1,Batsmen Set 1 — Capped Batters,Capped,Graeme Smith,9.5,Batsman,South Africa,Overseas,True,₹1.50 Cr,15000000,150,29,2008–11,False
+ba1-04-shubman-gill,28,4,BA1,Batsmen Set 1 — Capped Batters,Capped,Shubman Gill,9,Batsman,India,Indian,False,₹1.50 Cr,15000000,150,134,2018–26,False
+ba1-05-riyan-parag,29,5,BA1,Batsmen Set 1 — Capped Batters,Capped,Riyan Parag,9,Batsman,India,Indian,False,₹1.00 Cr,10000000,100,97,2019–26,False
+ba1-06-tilak-varma,30,6,BA1,Batsmen Set 1 — Capped Batters,Capped,Tilak Varma,9,Batsman,India,Indian,False,₹1.00 Cr,10000000,100,68,2022–26,False
+ba1-07-rajat-patidar,31,7,BA1,Batsmen Set 1 — Capped Batters,Capped,Rajat Patidar,9,Batsman,India,Indian,False,₹1.00 Cr,10000000,100,57,2021–26,False
+ba1-08-nehal-wadhera,32,8,BA1,Batsmen Set 1 — Capped Batters,Capped,Nehal Wadhera,8.5,Batsman,India,Indian,False,₹75 Lakh,7500000,75,45,2023–26,False
+ba1-09-angkrish-raghuvanshi,33,9,BA1,Batsmen Set 1 — Capped Batters,Capped,Angkrish Raghuvanshi,8.5,Batsman,India,Indian,False,₹75 Lakh,7500000,75,35,2024–26,False
+ba1-10-nitish-rana,34,10,BA1,Batsmen Set 1 — Capped Batters,Capped,Nitish Rana,8,Batsman,India,Indian,False,₹1.00 Cr,10000000,100,127,2016–26,False
+ba1-11-rahul-tripathi,35,11,BA1,Batsmen Set 1 — Capped Batters,Capped,Rahul Tripathi,8,Batsman,India,Indian,False,₹1.00 Cr,10000000,100,100,2017–25,False
+ba1-12-shahrukh-khan,36,12,BA1,Batsmen Set 1 — Capped Batters,Capped,Shahrukh Khan,8,Batsman,India,Indian,False,₹75 Lakh,7500000,75,64,2021–26,False
+ba1-13-ayush-badoni,37,13,BA1,Batsmen Set 1 — Capped Batters,Capped,Ayush Badoni,8,Batsman,India,Indian,False,₹75 Lakh,7500000,75,66,2022–26,False
+ba1-14-manoj-tiwary,38,14,BA1,Batsmen Set 1 — Capped Batters,Capped,Manoj Tiwary,7.5,Batsman,India,Indian,False,₹75 Lakh,7500000,75,98,2008–18,False
+ba1-15-venugopal-rao,39,15,BA1,Batsmen Set 1 — Capped Batters,Capped,Venugopal Rao,7,Batsman,India,Indian,False,₹50 Lakh,5000000,50,65,2008–14,False
+ba2-01-rahul-dravid,40,1,BA2,Batsmen Set 2 — Capped Batters,Capped,Rahul Dravid,9.5,Batsman,India,Indian,False,₹1.50 Cr,15000000,150,89,2008–13,False
+ba2-02-herschelle-gibbs,41,2,BA2,Batsmen Set 2 — Capped Batters,Capped,Herschelle Gibbs,9.5,Batsman,South Africa,Overseas,True,₹1.50 Cr,15000000,150,36,2008–12,True
+ba2-03-matthew-hayden,42,3,BA2,Batsmen Set 2 — Capped Batters,Capped,Matthew Hayden,9.5,Batsman,Australia,Overseas,True,₹1.50 Cr,15000000,150,32,2008–10,False
+ba2-04-shreyas-iyer,43,4,BA2,Batsmen Set 2 — Capped Batters,Capped,Shreyas Iyer,9,Batsman,India,Indian,False,₹1.50 Cr,15000000,150,147,2015–26,False
+ba2-05-shimron-hetmyer,44,5,BA2,Batsmen Set 2 — Capped Batters,Capped,Shimron Hetmyer,9,Batsman,West Indies,Overseas,True,₹1.00 Cr,10000000,100,94,2019–26,False
+ba2-06-travis-head,45,6,BA2,Batsmen Set 2 — Capped Batters,Capped,Travis Head,9,Batsman,Australia,Overseas,True,₹1.00 Cr,10000000,100,53,2016–26,False
+ba2-07-sai-sudharsan,46,7,BA2,Batsmen Set 2 — Capped Batters,Capped,Sai Sudharsan,9,Batsman,India,Indian,False,₹1.00 Cr,10000000,100,57,2022–26,False
+ba2-08-virender-sehwag,47,8,BA2,Batsmen Set 2 — Capped Batters,Capped,Virender Sehwag,8.5,Batsman,India,Indian,False,₹1.50 Cr,15000000,150,104,2008–15,False
+ba2-09-ashutosh-sharma,48,9,BA2,Batsmen Set 2 — Capped Batters,Capped,Ashutosh Sharma,8.5,Batsman,India,Indian,False,₹75 Lakh,7500000,75,32,2024–26,False
+ba2-10-mayank-agarwal,49,10,BA2,Batsmen Set 2 — Capped Batters,Capped,Mayank Agarwal,8,Batsman,India,Indian,False,₹1.00 Cr,10000000,100,131,2011–25,False
+ba2-11-karun-nair,50,11,BA2,Batsmen Set 2 — Capped Batters,Capped,Karun Nair,8,Batsman,India,Indian,False,₹1.00 Cr,10000000,100,91,2013–26,False
+ba2-12-tim-david,51,12,BA2,Batsmen Set 2 — Capped Batters,Capped,Tim David,8,Batsman,Australia,Overseas,True,₹75 Lakh,7500000,75,66,2021–26,False
+ba2-13-prithvi-shaw,52,13,BA2,Batsmen Set 2 — Capped Batters,Capped,Prithvi Shaw,8,Batsman,India,Indian,False,₹75 Lakh,7500000,75,79,2018–24,False
+ba2-14-kedar-jadhav,53,14,BA2,Batsmen Set 2 — Capped Batters,Capped,Kedar Jadhav,7.5,Batsman,India,Indian,False,₹75 Lakh,7500000,75,95,2010–23,False
+ba2-15-rovman-powell,54,15,BA2,Batsmen Set 2 — Capped Batters,Capped,Rovman Powell,7,Batsman,West Indies,Overseas,True,₹50 Lakh,5000000,50,41,2017–26,False
+ba3-01-mahela-jayawardene,55,1,BA3,Batsmen Set 3 — Capped Batters,Capped,Mahela Jayawardene,9.5,Batsman,Sri Lanka,Overseas,True,₹1.50 Cr,15000000,150,80,2008–13,False
+ba3-02-kevin-pietersen,56,2,BA3,Batsmen Set 3 — Capped Batters,Capped,Kevin Pietersen,9.5,Batsman,England,Overseas,True,₹2.00 Cr,20000000,200,36,2009–16,False
+ba3-03-vvs-laxman,57,3,BA3,Batsmen Set 3 — Capped Batters,Capped,VVS Laxman,9.5,Batsman,India,Indian,False,₹1.50 Cr,15000000,150,20,2008–11,True
+ba3-04-david-miller,58,4,BA3,Batsmen Set 3 — Capped Batters,Capped,David Miller,9,Batsman,South Africa,Overseas,True,₹1.50 Cr,15000000,150,156,2012–26,False
+ba3-05-ruturaj-gaikwad,59,5,BA3,Batsmen Set 3 — Capped Batters,Capped,Ruturaj Gaikwad,9,Batsman,India,Indian,False,₹1.00 Cr,10000000,100,85,2020–26,False
+ba3-06-vaibhav-sooryavanshi,60,6,BA3,Batsmen Set 3 — Capped Batters,Capped,Vaibhav Sooryavanshi,9,Batsman,India,Indian,False,₹2.00 Cr,20000000,200,23,2025–26,False
+ba3-07-shashank-singh,61,7,BA3,Batsmen Set 3 — Capped Batters,Capped,Shashank Singh,9,Batsman,India,Indian,False,₹1.00 Cr,10000000,100,54,2022–26,False
+ba3-08-manish-pandey,62,8,BA3,Batsmen Set 3 — Capped Batters,Capped,Manish Pandey,8.5,Batsman,India,Indian,False,₹1.50 Cr,15000000,150,180,2008–26,False
+ba3-09-priyansh-arya,63,9,BA3,Batsmen Set 3 — Capped Batters,Capped,Priyansh Arya,8.5,Batsman,India,Indian,False,₹75 Lakh,7500000,75,31,2025–26,False
+ba3-10-ayush-mhatre,64,10,BA3,Batsmen Set 3 — Capped Batters,Capped,Ayush Mhatre,8.5,Batsman,India,Indian,False,₹50 Lakh,5000000,50,13,2025–26,False
+ba3-11-murali-vijay,65,11,BA3,Batsmen Set 3 — Capped Batters,Capped,Murali Vijay,8,Batsman,India,Indian,False,₹1.00 Cr,10000000,100,106,2009–20,False
+ba3-12-sarfaraz-khan,66,12,BA3,Batsmen Set 3 — Capped Batters,Capped,Sarfaraz Khan,8,Batsman,India,Indian,False,₹75 Lakh,7500000,75,60,2015–26,False
+ba3-13-sherfane-rutherford,67,13,BA3,Batsmen Set 3 — Capped Batters,Capped,Sherfane Rutherford,8,Batsman,West Indies,Overseas,True,₹75 Lakh,7500000,75,31,2019–26,False
+ba3-14-saurabh-tiwary,68,14,BA3,Batsmen Set 3 — Capped Batters,Capped,Saurabh Tiwary,7.5,Batsman,India,Indian,False,₹75 Lakh,7500000,75,93,2008–21,False
+ba3-15-mandeep-singh,69,15,BA3,Batsmen Set 3 — Capped Batters,Capped,Mandeep Singh,6,Batsman,India,Indian,False,₹50 Lakh,5000000,50,111,2010–23,False
+ba4-01-sourav-ganguly,70,1,BA4,Batsmen Set 4 — Capped Batters,Capped,Sourav Ganguly,9.5,Batsman,India,Indian,False,₹1.50 Cr,15000000,150,59,2008–12,False
+ba4-02-tillakaratne-dilshan,71,2,BA4,Batsmen Set 4 — Capped Batters,Capped,Tillakaratne Dilshan,9.5,Batsman,Sri Lanka,Overseas,True,₹1.50 Cr,15000000,150,52,2008–13,False
+ba4-03-ricky-ponting,72,3,BA4,Batsmen Set 4 — Capped Batters,Capped,Ricky Ponting,9.5,Batsman,Australia,Overseas,True,₹1.50 Cr,15000000,150,10,2008–13,False
+ba4-04-ajinkya-rahane,73,4,BA4,Batsmen Set 4 — Capped Batters,Capped,Ajinkya Rahane,9,Batsman,India,Indian,False,₹2.00 Cr,20000000,200,214,2008–26,False
+ba4-05-rinku-singh,74,5,BA4,Batsmen Set 4 — Capped Batters,Capped,Rinku Singh,9,Batsman,India,Indian,False,₹1.00 Cr,10000000,100,75,2018–26,False
+ba4-06-yashasvi-jaiswal,75,6,BA4,Batsmen Set 4 — Capped Batters,Capped,Yashasvi Jaiswal,9,Batsman,India,Indian,False,₹1.00 Cr,10000000,100,82,2020–26,False
+ba4-07-robin-uthappa,76,7,BA4,Batsmen Set 4 — Capped Batters,Capped,Robin Uthappa,8.5,Batsman,India,Indian,False,₹2.00 Cr,20000000,200,205,2008–22,False
+ba4-08-ambati-rayudu,77,8,BA4,Batsmen Set 4 — Capped Batters,Capped,Ambati Rayudu,8.5,Batsman,India,Indian,False,₹2.00 Cr,20000000,200,204,2010–23,False
+ba4-09-aniket-verma,78,9,BA4,Batsmen Set 4 — Capped Batters,Capped,Aniket Verma,8.5,Batsman,India,Indian,False,₹75 Lakh,7500000,75,24,2025–26,False
+ba4-10-dewald-brevis,79,10,BA4,Batsmen Set 4 — Capped Batters,Capped,Dewald Brevis,8.5,Batsman,South Africa,Overseas,True,₹75 Lakh,7500000,75,28,2022–26,False
+ba4-11-devdutt-padikkal,80,11,BA4,Batsmen Set 4 — Capped Batters,Capped,Devdutt Padikkal,8,Batsman,India,Indian,False,₹75 Lakh,7500000,75,91,2020–26,False
+ba4-12-abdul-samad,81,12,BA4,Batsmen Set 4 — Capped Batters,Capped,Abdul Samad,8,Batsman,India,Indian,False,₹75 Lakh,7500000,75,71,2020–26,False
+ba4-13-sameer-rizvi,82,13,BA4,Batsmen Set 4 — Capped Batters,Capped,Sameer Rizvi,8,Batsman,India,Indian,False,₹50 Lakh,5000000,50,28,2024–26,False
+ba4-14-subramaniam-badrinath,83,14,BA4,Batsmen Set 4 — Capped Batters,Capped,Subramaniam Badrinath,7.5,Batsman,India,Indian,False,₹75 Lakh,7500000,75,95,2008–13,False
+ba4-15-mithun-manhas,84,15,BA4,Batsmen Set 4 — Capped Batters,Capped,Mithun Manhas,6,Batsman,India,Indian,False,₹30 Lakh,3000000,30,55,2008–14,False
+ba4-16-manan-vohra,85,16,BA4,Batsmen Set 4 — Capped Batters,Capped,Manan Vohra,6,Batsman,India,Indian,False,₹30 Lakh,3000000,30,56,2013–23,False
+ar1-01-shane-watson,86,1,AR1,All-Rounders Set 1 — Capped All-Rounders,Capped,Shane Watson,10,All-Rounder,Australia,Overseas,True,₹2.00 Cr,20000000,200,145,2008–20,False
+ar1-02-shaun-pollock,87,2,AR1,All-Rounders Set 1 — Capped All-Rounders,Capped,Shaun Pollock,9.5,All-Rounder,South Africa,Overseas,True,₹1.50 Cr,15000000,150,13,2008,False
+ar1-03-scott-styris,88,3,AR1,All-Rounders Set 1 — Capped All-Rounders,Capped,Scott Styris,9.5,All-Rounder,New Zealand,Overseas,True,₹1.50 Cr,15000000,150,12,2008–11,True
+ar1-04-sam-curran,89,4,AR1,All-Rounders Set 1 — Capped All-Rounders,Capped,Sam Curran,9,All-Rounder,England,Overseas,True,₹1.00 Cr,10000000,100,64,2019–25,False
+ar1-05-cameron-green,90,5,AR1,All-Rounders Set 1 — Capped All-Rounders,Capped,Cameron Green,9,All-Rounder,Australia,Overseas,True,₹1.00 Cr,10000000,100,43,2023–26,False
+ar1-06-will-jacks,91,6,AR1,All-Rounders Set 1 — Capped All-Rounders,Capped,Will Jacks,8.5,All-Rounder,England,Overseas,True,₹75 Lakh,7500000,75,28,2024–26,False
+ar1-07-cooper-connolly,92,7,AR1,All-Rounders Set 1 — Capped All-Rounders,Capped,Cooper Connolly,8.5,All-Rounder,Australia,Overseas,True,₹75 Lakh,7500000,75,14,2026,False
+ar1-08-jason-holder,93,8,AR1,All-Rounders Set 1 — Capped All-Rounders,Capped,Jason Holder,8,All-Rounder,West Indies,Overseas,True,₹1.00 Cr,10000000,100,57,2013–26,False
+ar1-09-rajat-bhatia,94,9,AR1,All-Rounders Set 1 — Capped All-Rounders,Capped,Rajat Bhatia,8,All-Rounder,India,Indian,False,₹1.00 Cr,10000000,100,95,2008–17,False
+ar1-10-azmatullah-omarzai,95,10,AR1,All-Rounders Set 1 — Capped All-Rounders,Capped,Azmatullah Omarzai,8,All-Rounder,Afghanistan,Overseas,True,₹75 Lakh,7500000,75,20,2024–26,False
+ar1-11-daryl-mitchell,96,11,AR1,All-Rounders Set 1 — Capped All-Rounders,Capped,Daryl Mitchell,8,All-Rounder,New Zealand,Overseas,True,₹50 Lakh,5000000,50,15,2022–24,False
+ar1-12-gurkeerat-singh-mann,97,12,AR1,All-Rounders Set 1 — Capped All-Rounders,Capped,Gurkeerat Singh Mann,6,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,41,2012–20,False
+ar1-13-krishnappa-gowtham,98,13,AR1,All-Rounders Set 1 — Capped All-Rounders,Capped,Krishnappa Gowtham,6,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,41,2018–24,False
+ar2-01-jacques-kallis,99,1,AR2,All-Rounders Set 2 — Capped All-Rounders,Capped,Jacques Kallis,9.5,All-Rounder,South Africa,Overseas,True,₹1.50 Cr,15000000,150,98,2008–14,False
+ar2-02-farveez-maharoof,100,2,AR2,All-Rounders Set 2 — Capped All-Rounders,Capped,Farveez Maharoof,9.5,All-Rounder,Sri Lanka,Overseas,True,₹1.50 Cr,15000000,150,20,2008–10,False
+ar2-03-axar-patel,101,3,AR2,All-Rounders Set 2 — Capped All-Rounders,Capped,Axar Patel,9,All-Rounder,India,Indian,False,₹2.00 Cr,20000000,200,179,2013–26,False
+ar2-04-aiden-markram,102,4,AR2,All-Rounders Set 2 — Capped All-Rounders,Capped,Aiden Markram,9,All-Rounder,South Africa,Overseas,True,₹1.00 Cr,10000000,100,69,2021–26,False
+ar2-05-wanindu-hasaranga,103,5,AR2,All-Rounders Set 2 — Capped All-Rounders,Capped,Wanindu Hasaranga,9,All-Rounder,Sri Lanka,Overseas,True,₹1.00 Cr,10000000,100,37,2021–25,False
+ar2-06-naman-dhir,104,6,AR2,All-Rounders Set 2 — Capped All-Rounders,Capped,Naman Dhir,8.5,All-Rounder,India,Indian,False,₹75 Lakh,7500000,75,38,2024–26,False
+ar2-07-corbin-bosch,105,7,AR2,All-Rounders Set 2 — Capped All-Rounders,Capped,Corbin Bosch,8.5,All-Rounder,South Africa,Overseas,True,₹75 Lakh,7500000,75,10,2025–26,False
+ar2-08-irfan-pathan,106,8,AR2,All-Rounders Set 2 — Capped All-Rounders,Capped,Irfan Pathan,8,All-Rounder,India,Indian,False,₹1.00 Cr,10000000,100,103,2008–17,False
+ar2-09-venkatesh-iyer,107,9,AR2,All-Rounders Set 2 — Capped All-Rounders,Capped,Venkatesh Iyer,8,All-Rounder,India,Indian,False,₹75 Lakh,7500000,75,68,2021–26,False
+ar2-10-glenn-phillips,108,10,AR2,All-Rounders Set 2 — Capped All-Rounders,Capped,Glenn Phillips,8,All-Rounder,New Zealand,Overseas,True,₹75 Lakh,7500000,75,15,2021–26,False
+ar2-11-stuart-binny,109,11,AR2,All-Rounders Set 2 — Capped All-Rounders,Capped,Stuart Binny,7.5,All-Rounder,India,Indian,False,₹75 Lakh,7500000,75,95,2010–19,False
+ar2-12-vijay-shankar,110,12,AR2,All-Rounders Set 2 — Capped All-Rounders,Capped,Vijay Shankar,6,All-Rounder,India,Indian,False,₹50 Lakh,5000000,50,84,2014–25,False
+ar2-13-mahipal-lomror,111,13,AR2,All-Rounders Set 2 — Capped All-Rounders,Capped,Mahipal Lomror,6,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,42,2018–25,False
+ar3-01-andrew-symonds,112,1,AR3,All-Rounders Set 3 — Capped All-Rounders,Capped,Andrew Symonds,9.5,All-Rounder,Australia,Overseas,True,₹2.00 Cr,20000000,200,39,2008–11,True
+ar3-02-jacob-oram,113,2,AR3,All-Rounders Set 3 — Capped All-Rounders,Capped,Jacob Oram,9.5,All-Rounder,New Zealand,Overseas,True,₹1.50 Cr,15000000,150,18,2008–13,False
+ar3-03-krunal-pandya,114,3,AR3,All-Rounders Set 3 — Capped All-Rounders,Capped,Krunal Pandya,9,All-Rounder,India,Indian,False,₹1.50 Cr,15000000,150,158,2016–26,False
+ar3-04-washington-sundar,115,4,AR3,All-Rounders Set 3 — Capped All-Rounders,Capped,Washington Sundar,9,All-Rounder,India,Indian,False,₹1.00 Cr,10000000,100,83,2017–26,False
+ar3-05-yuvraj-singh,116,5,AR3,All-Rounders Set 3 — Capped All-Rounders,Capped,Yuvraj Singh,8.5,All-Rounder,India,Indian,False,₹1.50 Cr,15000000,150,132,2008–19,False
+ar3-06-nitish-kumar-reddy,117,6,AR3,All-Rounders Set 3 — Capped All-Rounders,Capped,Nitish Kumar Reddy,8.5,All-Rounder,India,Indian,False,₹75 Lakh,7500000,75,42,2023–26,False
+ar3-07-jacob-bethell,118,7,AR3,All-Rounders Set 3 — Capped All-Rounders,Capped,Jacob Bethell,8.5,All-Rounder,England,Overseas,True,₹75 Lakh,7500000,75,10,2025–26,False
+ar3-08-marcus-stoinis,119,8,AR3,All-Rounders Set 3 — Capped All-Rounders,Capped,Marcus Stoinis,8,All-Rounder,Australia,Overseas,True,₹1.00 Cr,10000000,100,123,2016–26,False
+ar3-09-shahbaz-ahmed,120,9,AR3,All-Rounders Set 3 — Capped All-Rounders,Capped,Shahbaz Ahmed,8,All-Rounder,India,Indian,False,₹75 Lakh,7500000,75,63,2020–26,False
+ar3-10-romario-shepherd,121,10,AR3,All-Rounders Set 3 — Capped All-Rounders,Capped,Romario Shepherd,8,All-Rounder,West Indies,Overseas,True,₹75 Lakh,7500000,75,33,2022–26,False
+ar3-11-pawan-negi,122,11,AR3,All-Rounders Set 3 — Capped All-Rounders,Capped,Pawan Negi,7,All-Rounder,India,Indian,False,₹50 Lakh,5000000,50,50,2012–19,False
+ar3-12-deepak-hooda,123,12,AR3,All-Rounders Set 3 — Capped All-Rounders,Capped,Deepak Hooda,6,All-Rounder,India,Indian,False,₹50 Lakh,5000000,50,127,2015–25,False
+ar4-01-daniel-vettori,124,1,AR4,All-Rounders Set 4 — Capped All-Rounders,Capped,Daniel Vettori,9.5,All-Rounder,New Zealand,Overseas,True,₹1.50 Cr,15000000,150,34,2008–12,False
+ar4-02-sanath-jayasuriya,125,2,AR4,All-Rounders Set 4 — Capped All-Rounders,Capped,Sanath Jayasuriya,9.5,All-Rounder,Sri Lanka,Overseas,True,₹1.50 Cr,15000000,150,30,2008–10,False
+ar4-03-abhishek-sharma,126,3,AR4,All-Rounders Set 4 — Capped All-Rounders,Capped,Abhishek Sharma,9,All-Rounder,India,Indian,False,₹2.00 Cr,20000000,200,92,2018–26,False
+ar4-04-shivam-dube,127,4,AR4,All-Rounders Set 4 — Capped All-Rounders,Capped,Shivam Dube,9,All-Rounder,India,Indian,False,₹1.00 Cr,10000000,100,92,2019–26,False
+ar4-05-yusuf-pathan,128,5,AR4,All-Rounders Set 4 — Capped All-Rounders,Capped,Yusuf Pathan,8.5,All-Rounder,India,Indian,False,₹1.50 Cr,15000000,150,174,2008–19,False
+ar4-06-mitchell-santner,129,6,AR4,All-Rounders Set 4 — Capped All-Rounders,Capped,Mitchell Santner,8.5,All-Rounder,New Zealand,Overseas,True,₹75 Lakh,7500000,75,36,2019–26,False
+ar4-07-rachin-ravindra,130,7,AR4,All-Rounders Set 4 — Capped All-Rounders,Capped,Rachin Ravindra,8.5,All-Rounder,New Zealand,Overseas,True,₹50 Lakh,5000000,50,18,2024–25,False
+ar4-08-rahul-tewatia,131,8,AR4,All-Rounders Set 4 — Capped All-Rounders,Capped,Rahul Tewatia,8,All-Rounder,India,Indian,False,₹1.00 Cr,10000000,100,126,2014–26,False
+ar4-09-harpreet-brar,132,9,AR4,All-Rounders Set 4 — Capped All-Rounders,Capped,Harpreet Brar,8,All-Rounder,India,Indian,False,₹75 Lakh,7500000,75,51,2019–26,False
+ar4-10-ramandeep-singh,133,10,AR4,All-Rounders Set 4 — Capped All-Rounders,Capped,Ramandeep Singh,8,All-Rounder,India,Indian,False,₹75 Lakh,7500000,75,42,2022–26,False
+ar4-11-anukul-roy,134,11,AR4,All-Rounders Set 4 — Capped All-Rounders,Capped,Anukul Roy,7,All-Rounder,India,Indian,False,₹50 Lakh,5000000,50,31,2019–26,False
+ar4-12-lalit-yadav,135,12,AR4,All-Rounders Set 4 — Capped All-Rounders,Capped,Lalit Yadav,7,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,29,2020–24,False
+wk1-01-kumar-sangakkara,136,1,WK1,Wicketkeepers Set 1 — Capped Wicketkeepers,Capped,Kumar Sangakkara,9.5,Wicketkeeper,Sri Lanka,Overseas,True,₹2.00 Cr,20000000,200,71,2008–13,True
+wk1-02-ishan-kishan,137,2,WK1,Wicketkeepers Set 1 — Capped Wicketkeepers,Capped,Ishan Kishan,9,Wicketkeeper,India,Indian,False,₹1.50 Cr,15000000,150,134,2016–26,False
+wk1-03-quinton-de-kock,138,3,WK1,Wicketkeepers Set 1 — Capped Wicketkeepers,Capped,Quinton de Kock,9,Wicketkeeper,South Africa,Overseas,True,₹1.50 Cr,15000000,150,118,2013–26,False
+wk1-04-dinesh-karthik,139,4,WK1,Wicketkeepers Set 1 — Capped Wicketkeepers,Capped,Dinesh Karthik,8.5,Wicketkeeper,India,Indian,False,₹2.00 Cr,20000000,200,257,2008–24,False
+wk1-05-wriddhiman-saha,140,5,WK1,Wicketkeepers Set 1 — Capped Wicketkeepers,Capped,Wriddhiman Saha,8.5,Wicketkeeper,India,Indian,False,₹1.50 Cr,15000000,150,170,2008–24,False
+wk1-06-parthiv-patel,141,6,WK1,Wicketkeepers Set 1 — Capped Wicketkeepers,Capped,Parthiv Patel,8,Wicketkeeper,India,Indian,False,₹1.00 Cr,10000000,100,139,2008–19,False
+wk1-07-jitesh-sharma,142,7,WK1,Wicketkeepers Set 1 — Capped Wicketkeepers,Capped,Jitesh Sharma,8,Wicketkeeper,India,Indian,False,₹75 Lakh,7500000,75,71,2022–26,False
+wk1-08-finn-allen,143,8,WK1,Wicketkeepers Set 1 — Capped Wicketkeepers,Capped,Finn Allen,8,Wicketkeeper,New Zealand,Overseas,True,₹50 Lakh,5000000,50,11,2026,False
+wk1-09-naman-ojha,144,9,WK1,Wicketkeepers Set 1 — Capped Wicketkeepers,Capped,Naman Ojha,7.5,Wicketkeeper,India,Indian,False,₹75 Lakh,7500000,75,113,2009–18,False
+wk2-01-mark-boucher,145,1,WK2,Wicketkeepers Set 2 — Capped Wicketkeepers,Capped,Mark Boucher,9.5,Wicketkeeper,South Africa,Overseas,True,₹1.50 Cr,15000000,150,31,2008–11,False
+wk2-02-jos-buttler,146,2,WK2,Wicketkeepers Set 2 — Capped Wicketkeepers,Capped,Jos Buttler,9,Wicketkeeper,England,Overseas,True,₹1.50 Cr,15000000,150,138,2016–26,False
+wk2-03-nicholas-pooran,147,3,WK2,Wicketkeepers Set 2 — Capped Wicketkeepers,Capped,Nicholas Pooran,9,Wicketkeeper,West Indies,Overseas,True,₹1.50 Cr,15000000,150,104,2019–26,False
+wk2-04-phil-salt,148,4,WK2,Wicketkeepers Set 2 — Capped Wicketkeepers,Capped,Phil Salt,9,Wicketkeeper,England,Overseas,True,₹1.00 Cr,10000000,100,40,2023–26,False
+wk2-05-prabhsimran-singh,149,5,WK2,Wicketkeepers Set 2 — Capped Wicketkeepers,Capped,Prabhsimran Singh,8.5,Wicketkeeper,India,Indian,False,₹1.00 Cr,10000000,100,66,2019–26,False
+wk2-06-ryan-rickelton,150,6,WK2,Wicketkeepers Set 2 — Capped Wicketkeepers,Capped,Ryan Rickelton,8.5,Wicketkeeper,South Africa,Overseas,True,₹75 Lakh,7500000,75,26,2025–26,False
+wk2-07-jonny-bairstow,151,7,WK2,Wicketkeepers Set 2 — Capped Wicketkeepers,Capped,Jonny Bairstow,8,Wicketkeeper,England,Overseas,True,₹75 Lakh,7500000,75,52,2019–25,False
+wk2-08-rahmanullah-gurbaz,152,8,WK2,Wicketkeepers Set 2 — Capped Wicketkeepers,Capped,Rahmanullah Gurbaz,8,Wicketkeeper,Afghanistan,Overseas,True,₹50 Lakh,5000000,50,18,2023–25,False
+wk2-09-sam-billings,153,9,WK2,Wicketkeepers Set 2 — Capped Wicketkeepers,Capped,Sam Billings,6,Wicketkeeper,England,Overseas,True,₹30 Lakh,3000000,30,30,2016–22,False
+wk3-01-sanju-samson,154,1,WK3,Wicketkeepers Set 3 — Capped Wicketkeepers,Capped,Sanju Samson,9,Wicketkeeper,India,Indian,False,₹2.00 Cr,20000000,200,190,2013–26,False
+wk3-02-rishabh-pant,155,2,WK3,Wicketkeepers Set 3 — Capped Wicketkeepers,Capped,Rishabh Pant,9,Wicketkeeper,India,Indian,False,₹1.50 Cr,15000000,150,139,2016–26,False
+wk3-03-heinrich-klaasen,156,3,WK3,Wicketkeepers Set 3 — Capped Wicketkeepers,Capped,Heinrich Klaasen,9,Wicketkeeper,South Africa,Overseas,True,₹1.00 Cr,10000000,100,65,2018–26,False
+wk3-04-tristan-stubbs,157,4,WK3,Wicketkeepers Set 3 — Capped Wicketkeepers,Capped,Tristan Stubbs,9,Wicketkeeper,South Africa,Overseas,True,₹1.00 Cr,10000000,100,47,2022–26,False
+wk3-05-dhruv-jurel,158,5,WK3,Wicketkeepers Set 3 — Capped Wicketkeepers,Capped,Dhruv Jurel,8.5,Wicketkeeper,India,Indian,False,₹75 Lakh,7500000,75,57,2023–26,False
+wk3-06-abishek-porel,159,6,WK3,Wicketkeepers Set 3 — Capped Wicketkeepers,Capped,Abishek Porel,8.5,Wicketkeeper,India,Indian,False,₹75 Lakh,7500000,75,36,2023–26,False
+wk3-07-devon-conway,160,7,WK3,Wicketkeepers Set 3 — Capped Wicketkeepers,Capped,Devon Conway,8,Wicketkeeper,New Zealand,Overseas,True,₹50 Lakh,5000000,50,29,2022–25,False
+wk3-08-josh-inglis,161,8,WK3,Wicketkeepers Set 3 — Capped Wicketkeepers,Capped,Josh Inglis,8,Wicketkeeper,Australia,Overseas,True,₹50 Lakh,5000000,50,17,2025–26,False
+bo1-01-harbhajan-singh,162,1,BO1,Bowlers Set 1 — Capped Pace & Spin,Capped,Harbhajan Singh,10,Bowler,India,Indian,False,₹2.00 Cr,20000000,200,163,2008–21,False
+bo1-02-glenn-mcgrath,163,2,BO1,Bowlers Set 1 — Capped Pace & Spin,Capped,Glenn McGrath,9.5,Bowler,Australia,Overseas,True,₹1.50 Cr,15000000,150,14,2008,False
+bo1-03-chaminda-vaas,164,3,BO1,Bowlers Set 1 — Capped Pace & Spin,Capped,Chaminda Vaas,9.5,Bowler,Sri Lanka,Overseas,True,₹1.50 Cr,15000000,150,13,2008–10,True
+bo1-04-shardul-thakur,165,4,BO1,Bowlers Set 1 — Capped Pace & Spin,Capped,Shardul Thakur,9,Bowler,India,Indian,False,₹1.50 Cr,15000000,150,114,2015–26,False
+bo1-05-kagiso-rabada,166,5,BO1,Bowlers Set 1 — Capped Pace & Spin,Capped,Kagiso Rabada,9,Bowler,South Africa,Overseas,True,₹1.50 Cr,15000000,150,101,2017–26,False
+bo1-06-khaleel-ahmed,167,6,BO1,Bowlers Set 1 — Capped Pace & Spin,Capped,Khaleel Ahmed,9,Bowler,India,Indian,False,₹1.00 Cr,10000000,100,76,2018–26,False
+bo1-07-mitchell-starc,168,7,BO1,Bowlers Set 1 — Capped Pace & Spin,Capped,Mitchell Starc,9,Bowler,Australia,Overseas,True,₹1.00 Cr,10000000,100,58,2014–26,False
+bo1-08-mustafizur-rahman,169,8,BO1,Bowlers Set 1 — Capped Pace & Spin,Capped,Mustafizur Rahman,8.5,Bowler,Bangladesh,Overseas,True,₹75 Lakh,7500000,75,60,2016–25,False
+bo1-09-vaibhav-arora,170,9,BO1,Bowlers Set 1 — Capped Pace & Spin,Capped,Vaibhav Arora,8.5,Bowler,India,Indian,False,₹75 Lakh,7500000,75,43,2022–26,False
+bo1-10-jaydev-unadkat,171,10,BO1,Bowlers Set 1 — Capped Pace & Spin,Capped,Jaydev Unadkat,8,Bowler,India,Indian,False,₹1.00 Cr,10000000,100,116,2010–26,False
+bo1-11-ishant-sharma,172,11,BO1,Bowlers Set 1 — Capped Pace & Spin,Capped,Ishant Sharma,8,Bowler,India,Indian,False,₹1.00 Cr,10000000,100,117,2008–25,False
+bo1-12-lungi-ngidi,173,12,BO1,Bowlers Set 1 — Capped Pace & Spin,Capped,Lungi Ngidi,8,Bowler,South Africa,Overseas,True,₹75 Lakh,7500000,75,28,2018–26,False
+bo1-13-adam-zampa,174,13,BO1,Bowlers Set 1 — Capped Pace & Spin,Capped,Adam Zampa,8,Bowler,Australia,Overseas,True,₹75 Lakh,7500000,75,22,2016–25,False
+bo1-14-munaf-patel,175,14,BO1,Bowlers Set 1 — Capped Pace & Spin,Capped,Munaf Patel,7.5,Bowler,India,Indian,False,₹75 Lakh,7500000,75,63,2008–17,False
+bo1-15-ashok-dinda,176,15,BO1,Bowlers Set 1 — Capped Pace & Spin,Capped,Ashok Dinda,7.5,Bowler,India,Indian,False,₹75 Lakh,7500000,75,78,2008–17,False
+bo1-16-ajit-agarkar,177,16,BO1,Bowlers Set 1 — Capped Pace & Spin,Capped,Ajit Agarkar,7,Bowler,India,Indian,False,₹50 Lakh,5000000,50,42,2008–13,False
+bo1-17-rahul-sharma,178,17,BO1,Bowlers Set 1 — Capped Pace & Spin,Capped,Rahul Sharma,7,Bowler,India,Indian,False,₹50 Lakh,5000000,50,44,2010–14,False
+bo2-01-muttiah-muralitharan,179,1,BO2,Bowlers Set 2 — Capped Pace & Spin,Capped,Muttiah Muralitharan,9.5,Bowler,Sri Lanka,Overseas,True,₹1.50 Cr,15000000,150,66,2008–14,False
+bo2-02-shaun-tait,180,2,BO2,Bowlers Set 2 — Capped Pace & Spin,Capped,Shaun Tait,9.5,Bowler,Australia,Overseas,True,₹1.50 Cr,15000000,150,21,2010–13,False
+bo2-03-ajantha-mendis,181,3,BO2,Bowlers Set 2 — Capped Pace & Spin,Capped,Ajantha Mendis,9.5,Bowler,Sri Lanka,Overseas,True,₹1.50 Cr,15000000,150,10,2008–13,False
+bo2-04-deepak-chahar,182,4,BO2,Bowlers Set 2 — Capped Pace & Spin,Capped,Deepak Chahar,9,Bowler,India,Indian,False,₹1.50 Cr,15000000,150,103,2016–26,False
+bo2-05-pat-cummins,183,5,BO2,Bowlers Set 2 — Capped Pace & Spin,Capped,Pat Cummins,9,Bowler,Australia,Overseas,True,₹1.00 Cr,10000000,100,80,2014–26,False
+bo2-06-prasidh-krishna,184,6,BO2,Bowlers Set 2 — Capped Pace & Spin,Capped,Prasidh Krishna,9,Bowler,India,Indian,False,₹1.00 Cr,10000000,100,78,2018–26,False
+bo2-07-matheesha-pathirana,185,7,BO2,Bowlers Set 2 — Capped Pace & Spin,Capped,Matheesha Pathirana,9,Bowler,Sri Lanka,Overseas,True,₹2.00 Cr,20000000,200,33,2022–26,False
+bo2-08-mohit-sharma,186,8,BO2,Bowlers Set 2 — Capped Pace & Spin,Capped,Mohit Sharma,8.5,Bowler,India,Indian,False,₹1.50 Cr,15000000,150,120,2013–25,False
+bo2-09-harshit-rana,187,9,BO2,Bowlers Set 2 — Capped Pace & Spin,Capped,Harshit Rana,8.5,Bowler,India,Indian,False,₹75 Lakh,7500000,75,33,2022–25,False
+bo2-10-mayank-yadav,188,10,BO2,Bowlers Set 2 — Capped Pace & Spin,Capped,Mayank Yadav,8.5,Bowler,India,Indian,False,₹50 Lakh,5000000,50,10,2024–26,False
+bo2-11-ashish-nehra,189,11,BO2,Bowlers Set 2 — Capped Pace & Spin,Capped,Ashish Nehra,8,Bowler,India,Indian,False,₹1.00 Cr,10000000,100,88,2008–17,False
+bo2-12-anrich-nortje,190,12,BO2,Bowlers Set 2 — Capped Pace & Spin,Capped,Anrich Nortje,8,Bowler,South Africa,Overseas,True,₹75 Lakh,7500000,75,49,2020–26,False
+bo2-13-mukesh-kumar,191,13,BO2,Bowlers Set 2 — Capped Pace & Spin,Capped,Mukesh Kumar,8,Bowler,India,Indian,False,₹75 Lakh,7500000,75,42,2023–26,False
+bo2-14-lakshmipathy-balaji,192,14,BO2,Bowlers Set 2 — Capped Pace & Spin,Capped,Lakshmipathy Balaji,7.5,Bowler,India,Indian,False,₹75 Lakh,7500000,75,73,2008–14,False
+bo2-15-kartik-tyagi,193,15,BO2,Bowlers Set 2 — Capped Pace & Spin,Capped,Kartik Tyagi,7.5,Bowler,India,Indian,False,₹50 Lakh,5000000,50,34,2020–26,False
+bo2-16-mayank-markande,194,16,BO2,Bowlers Set 2 — Capped Pace & Spin,Capped,Mayank Markande,7,Bowler,India,Indian,False,₹50 Lakh,5000000,50,40,2018–26,False
+bo2-17-sreenath-aravind,195,17,BO2,Bowlers Set 2 — Capped Pace & Spin,Capped,Sreenath Aravind,7,Bowler,India,Indian,False,₹50 Lakh,5000000,50,38,2011–17,False
+bo3-01-shane-warne,196,1,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,Shane Warne,9.5,Bowler,Australia,Overseas,True,₹1.50 Cr,15000000,150,55,2008–11,False
+bo3-02-brad-hogg,197,2,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,Brad Hogg,9.5,Bowler,Australia,Overseas,True,₹1.50 Cr,15000000,150,21,2012–16,False
+bo3-03-sandeep-sharma,198,3,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,Sandeep Sharma,9,Bowler,India,Indian,False,₹1.50 Cr,15000000,150,142,2013–26,False
+bo3-04-kuldeep-yadav,199,4,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,Kuldeep Yadav,9,Bowler,India,Indian,False,₹1.50 Cr,15000000,150,111,2016–26,False
+bo3-05-arshdeep-singh,200,5,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,Arshdeep Singh,9,Bowler,India,Indian,False,₹1.00 Cr,10000000,100,97,2019–26,False
+bo3-06-ravi-bishnoi,201,6,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,Ravi Bishnoi,9,Bowler,India,Indian,False,₹1.00 Cr,10000000,100,87,2020–26,False
+bo3-07-jofra-archer,202,7,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,Jofra Archer,9,Bowler,England,Overseas,True,₹1.00 Cr,10000000,100,68,2018–26,False
+bo3-08-umesh-yadav,203,8,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,Umesh Yadav,8.5,Bowler,India,Indian,False,₹1.50 Cr,15000000,150,148,2010–24,False
+bo3-09-suyash-sharma,204,9,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,Suyash Sharma,8.5,Bowler,India,Indian,False,₹75 Lakh,7500000,75,39,2023–26,False
+bo3-10-prince-yadav,205,10,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,Prince Yadav,8.5,Bowler,India,Indian,False,₹75 Lakh,7500000,75,20,2025–26,False
+bo3-11-praveen-kumar,206,11,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,Praveen Kumar,8,Bowler,India,Indian,False,₹1.00 Cr,10000000,100,119,2008–17,False
+bo3-12-tushar-deshpande,207,12,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,Tushar Deshpande,8,Bowler,India,Indian,False,₹75 Lakh,7500000,75,53,2020–26,False
+bo3-13-mohsin-khan,208,13,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,Mohsin Khan,8,Bowler,India,Indian,False,₹75 Lakh,7500000,75,31,2022–26,False
+bo3-14-rp-singh,209,14,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,RP Singh,7.5,Bowler,India,Indian,False,₹75 Lakh,7500000,75,82,2008–16,False
+bo3-15-shadab-jakati,210,15,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,Shadab Jakati,7,Bowler,India,Indian,False,₹50 Lakh,5000000,50,59,2009–17,False
+bo3-16-iqbal-abdulla,211,16,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,Iqbal Abdulla,7,Bowler,India,Indian,False,₹50 Lakh,5000000,50,49,2008–17,False
+bo3-17-yash-dayal,212,17,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,Yash Dayal,7,Bowler,India,Indian,False,₹50 Lakh,5000000,50,43,2022–25,False
+bo3-18-shivam-mavi,213,18,BO3,Bowlers Set 3 — Capped Pace & Spin,Capped,Shivam Mavi,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,34,2018–23,False
+bo4-01-brett-lee,214,1,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,Brett Lee,9.5,Bowler,Australia,Overseas,True,₹1.50 Cr,15000000,150,38,2008–13,False
+bo4-02-doug-bollinger,215,2,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,Doug Bollinger,9.5,Bowler,Australia,Overseas,True,₹1.50 Cr,15000000,150,27,2010–12,False
+bo4-03-mohammed-shami,216,3,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,Mohammed Shami,9,Bowler,India,Indian,False,₹1.50 Cr,15000000,150,132,2013–26,False
+bo4-04-mohammed-siraj,217,4,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,Mohammed Siraj,9,Bowler,India,Indian,False,₹1.50 Cr,15000000,150,125,2017–26,False
+bo4-05-zaheer-khan,218,5,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,Zaheer Khan,9,Bowler,India,Indian,False,₹1.00 Cr,10000000,100,99,2008–17,False
+bo4-06-t-natarajan,219,6,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,T Natarajan,9,Bowler,India,Indian,False,₹1.00 Cr,10000000,100,74,2017–26,False
+bo4-07-josh-hazlewood,220,7,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,Josh Hazlewood,9,Bowler,Australia,Overseas,True,₹1.00 Cr,10000000,100,52,2020–26,False
+bo4-08-amit-mishra,221,8,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,Amit Mishra,8.5,Bowler,India,Indian,False,₹1.50 Cr,15000000,150,162,2008–24,False
+bo4-09-sai-kishore,222,9,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,Sai Kishore,8.5,Bowler,India,Indian,False,₹75 Lakh,7500000,75,28,2022–26,False
+bo4-10-eshan-malinga,223,10,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,Eshan Malinga,8.5,Bowler,Sri Lanka,Overseas,True,₹75 Lakh,7500000,75,22,2025–26,False
+bo4-11-vinay-kumar,224,11,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,Vinay Kumar,8,Bowler,India,Indian,False,₹1.00 Cr,10000000,100,105,2008–18,False
+bo4-12-lockie-ferguson,225,12,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,Lockie Ferguson,8,Bowler,New Zealand,Overseas,True,₹75 Lakh,7500000,75,52,2017–26,False
+bo4-13-nathan-ellis,226,13,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,Nathan Ellis,8,Bowler,Australia,Overseas,True,₹75 Lakh,7500000,75,18,2021–25,False
+bo4-14-pragyan-ojha,227,14,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,Pragyan Ojha,7.5,Bowler,India,Indian,False,₹75 Lakh,7500000,75,92,2008–15,False
+bo4-15-varun-aaron,228,15,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,Varun Aaron,7,Bowler,India,Indian,False,₹50 Lakh,5000000,50,52,2011–22,False
+bo4-16-shreyas-gopal,229,16,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,Shreyas Gopal,7,Bowler,India,Indian,False,₹50 Lakh,5000000,50,52,2014–24,False
+bo4-17-karn-sharma,230,17,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,Karn Sharma,6,Bowler,India,Indian,False,₹50 Lakh,5000000,50,90,2009–25,False
+bo4-18-chris-jordan,231,18,BO4,Bowlers Set 4 — Capped Pace & Spin,Capped,Chris Jordan,6,Bowler,England,Overseas,True,₹30 Lakh,3000000,30,36,2016–23,False
+bo5-01-anil-kumble,232,1,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Anil Kumble,9.5,Bowler,India,Indian,False,₹1.50 Cr,15000000,150,42,2008–10,False
+bo5-02-dirk-nannes,233,2,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Dirk Nannes,9.5,Bowler,Australia,Overseas,True,₹1.50 Cr,15000000,150,29,2009–13,False
+bo5-03-trent-boult,234,3,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Trent Boult,9,Bowler,New Zealand,Overseas,True,₹1.50 Cr,15000000,150,124,2015–26,False
+bo5-04-harshal-patel,235,4,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Harshal Patel,9,Bowler,India,Indian,False,₹1.50 Cr,15000000,150,123,2012–26,False
+bo5-05-varun-chakravarthy,236,5,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Varun Chakravarthy,9,Bowler,India,Indian,False,₹1.00 Cr,10000000,100,94,2019–26,False
+bo5-06-avesh-khan,237,6,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Avesh Khan,9,Bowler,India,Indian,False,₹1.00 Cr,10000000,100,82,2017–26,False
+bo5-07-noor-ahmad,238,7,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Noor Ahmad,9,Bowler,Afghanistan,Overseas,True,₹1.00 Cr,10000000,100,51,2023–26,False
+bo5-08-piyush-chawla,239,8,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Piyush Chawla,8.5,Bowler,India,Indian,False,₹2.00 Cr,20000000,200,192,2008–24,False
+bo5-09-anshul-kamboj,240,9,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Anshul Kamboj,8.5,Bowler,India,Indian,False,₹75 Lakh,7500000,75,25,2024–26,False
+bo5-10-digvesh-rathi,241,10,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Digvesh Rathi,8.5,Bowler,India,Indian,False,₹75 Lakh,7500000,75,23,2025–26,False
+bo5-11-rahul-chahar,242,11,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Rahul Chahar,8,Bowler,India,Indian,False,₹1.00 Cr,10000000,100,81,2017–26,False
+bo5-12-dhawal-kulkarni,243,12,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Dhawal Kulkarni,8,Bowler,India,Indian,False,₹1.00 Cr,10000000,100,92,2008–21,False
+bo5-13-maheesh-theekshana,244,13,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Maheesh Theekshana,8,Bowler,Sri Lanka,Overseas,True,₹50 Lakh,5000000,50,38,2022–25,False
+bo5-14-akash-deep,245,14,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Akash Deep,8,Bowler,India,Indian,False,₹50 Lakh,5000000,50,14,2022–25,False
+bo5-15-siddarth-kaul,246,15,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Siddarth Kaul,7,Bowler,India,Indian,False,₹50 Lakh,5000000,50,55,2013–22,False
+bo5-16-murali-kartik,247,16,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Murali Kartik,7,Bowler,India,Indian,False,₹50 Lakh,5000000,50,56,2008–14,False
+bo5-17-navdeep-saini,248,17,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Navdeep Saini,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,34,2019–26,False
+bo5-18-murugan-ashwin,249,18,BO5,Bowlers Set 5 — Capped Pace & Spin,Capped,Murugan Ashwin,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,44,2016–23,False
+uba1-01-shubham-dubey,250,1,UBA1,Uncapped Batsmen Set 1 — Emerging Batters,Uncapped,Shubham Dubey,7.5,Batsman,India,Indian,False,₹50 Lakh,5000000,50,20,2024–26,False
+uba1-02-shaik-rasheed,251,2,UBA1,Uncapped Batsmen Set 1 — Emerging Batters,Uncapped,Shaik Rasheed,7.5,Batsman,India,Indian,False,₹50 Lakh,5000000,50,6,2023–25,False
+uba1-03-sahil-parakh,252,3,UBA1,Uncapped Batsmen Set 1 — Emerging Batters,Uncapped,Sahil Parakh,7.5,Batsman,India,Indian,False,₹30 Lakh,3000000,30,4,2026,False
+uba1-04-harry-brook,253,4,UBA1,Uncapped Batsmen Set 1 — Emerging Batters,Uncapped,Harry Brook,7,Batsman,England,Overseas,True,₹30 Lakh,3000000,30,11,2023,False
+uba1-05-akshat-raghuwanshi,254,5,UBA1,Uncapped Batsmen Set 1 — Emerging Batters,Uncapped,Akshat Raghuwanshi,7,Batsman,India,Indian,False,₹30 Lakh,3000000,30,3,2026,False
+uba1-06-jake-fraser-mcgurk,255,6,UBA1,Uncapped Batsmen Set 1 — Emerging Batters,Uncapped,Jake Fraser-McGurk,7,Batsman,Australia,Overseas,True,₹30 Lakh,3000000,30,16,2024–25,False
+uba1-07-pathum-nissanka,256,7,UBA1,Uncapped Batsmen Set 1 — Emerging Batters,Uncapped,Pathum Nissanka,7,Batsman,Sri Lanka,Overseas,True,₹30 Lakh,3000000,30,10,2026,False
+uba1-08-sachin-baby,257,8,UBA1,Uncapped Batsmen Set 1 — Emerging Batters,Uncapped,Sachin Baby,6,Batsman,India,Indian,False,₹30 Lakh,3000000,30,20,2013–25,False
+uba1-09-evin-lewis,258,9,UBA1,Uncapped Batsmen Set 1 — Emerging Batters,Uncapped,Evin Lewis,6,Batsman,West Indies,Overseas,True,₹30 Lakh,3000000,30,27,2018–22,False
+uba1-10-saurav-chauhan,259,10,UBA1,Uncapped Batsmen Set 1 — Emerging Batters,Uncapped,Saurav Chauhan,6,Batsman,India,Indian,False,₹30 Lakh,3000000,30,3,2024,False
+uba1-11-abhinav-manohar,260,11,UBA1,Uncapped Batsmen Set 1 — Emerging Batters,Uncapped,Abhinav Manohar,6,Batsman,India,Indian,False,₹30 Lakh,3000000,30,28,2022–25,False
+uba1-12-shivam-singh,261,12,UBA1,Uncapped Batsmen Set 1 — Emerging Batters,Uncapped,Shivam Singh,6,Batsman,India,Indian,False,₹30 Lakh,3000000,30,1,2024,False
+uba2-01-priyam-garg,262,1,UBA2,Uncapped Batsmen Set 2 — Emerging Batters,Uncapped,Priyam Garg,7.5,Batsman,India,Indian,False,₹50 Lakh,5000000,50,24,2020–23,False
+uba2-02-ravichandran-smaran,263,2,UBA2,Uncapped Batsmen Set 2 — Emerging Batters,Uncapped,Ravichandran Smaran,7.5,Batsman,India,Indian,False,₹50 Lakh,5000000,50,6,2026,False
+uba2-03-atharva-taide,264,3,UBA2,Uncapped Batsmen Set 2 — Emerging Batters,Uncapped,Atharva Taide,7.5,Batsman,India,Indian,False,₹30 Lakh,3000000,30,10,2023–25,False
+uba2-04-suyash-prabhudessai,265,4,UBA2,Uncapped Batsmen Set 2 — Emerging Batters,Uncapped,Suyash Prabhudessai,7,Batsman,India,Indian,False,₹30 Lakh,3000000,30,13,2022–24,False
+uba2-05-danish-malewar,266,5,UBA2,Uncapped Batsmen Set 2 — Emerging Batters,Uncapped,Danish Malewar,7,Batsman,India,Indian,False,₹30 Lakh,3000000,30,2,2026,False
+uba2-06-matthew-breetzke,267,6,UBA2,Uncapped Batsmen Set 2 — Emerging Batters,Uncapped,Matthew Breetzke,7,Batsman,South Africa,Overseas,True,₹30 Lakh,3000000,30,1,2025,False
+uba2-07-yash-dhull,268,7,UBA2,Uncapped Batsmen Set 2 — Emerging Batters,Uncapped,Yash Dhull,7,Batsman,India,Indian,False,₹30 Lakh,3000000,30,5,2023,False
+uba2-08-sediqullah-atal,269,8,UBA2,Uncapped Batsmen Set 2 — Emerging Batters,Uncapped,Sediqullah Atal,7,Batsman,Afghanistan,Overseas,True,₹30 Lakh,3000000,30,1,2025,False
+uba2-09-himmat-singh,270,9,UBA2,Uncapped Batsmen Set 2 — Emerging Batters,Uncapped,Himmat Singh,6,Batsman,India,Indian,False,₹30 Lakh,3000000,30,10,2025–26,False
+uba2-10-ricky-bhui,271,10,UBA2,Uncapped Batsmen Set 2 — Emerging Batters,Uncapped,Ricky Bhui,6,Batsman,India,Indian,False,₹30 Lakh,3000000,30,4,2018–24,False
+uba2-11-anmolpreet-singh,272,11,UBA2,Uncapped Batsmen Set 2 — Emerging Batters,Uncapped,Anmolpreet Singh,6,Batsman,India,Indian,False,₹30 Lakh,3000000,30,10,2019–24,False
+uba2-12-ripal-patel,273,12,UBA2,Uncapped Batsmen Set 2 — Emerging Batters,Uncapped,Ripal Patel,6,Batsman,India,Indian,False,₹30 Lakh,3000000,30,10,2021–23,False
+uar1-01-raj-angad-bawa,274,1,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Raj Angad Bawa,7.5,All-Rounder,India,Indian,False,₹50 Lakh,5000000,50,12,2022–26,False
+uar1-02-arshin-kulkarni,275,2,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Arshin Kulkarni,7.5,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,4,2024–26,False
+uar1-03-nishant-sindhu,276,3,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Nishant Sindhu,7.5,All-Rounder,India,Indian,False,₹50 Lakh,5000000,50,8,2026,False
+uar1-04-arshad-khan,277,4,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Arshad Khan,7,All-Rounder,India,Indian,False,₹50 Lakh,5000000,50,27,2023–26,False
+uar1-05-donovan-ferreira,278,5,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Donovan Ferreira,7,All-Rounder,South Africa,Overseas,True,₹30 Lakh,3000000,30,20,2023–26,False
+uar1-06-jamie-overton,279,6,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Jamie Overton,7,All-Rounder,England,Overseas,True,₹30 Lakh,3000000,30,13,2025–26,False
+uar1-07-harsh-dubey,280,7,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Harsh Dubey,7,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,11,2025–26,False
+uar1-08-kamindu-mendis,281,8,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Kamindu Mendis,7,All-Rounder,Sri Lanka,Overseas,True,₹30 Lakh,3000000,30,5,2025,False
+uar1-09-vivrant-sharma,282,9,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Vivrant Sharma,7,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,3,2023,False
+uar1-10-rishi-dhawan,283,10,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Rishi Dhawan,6,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,39,2013–24,False
+uar1-11-james-neesham,284,11,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,James Neesham,6,All-Rounder,New Zealand,Overseas,True,₹30 Lakh,3000000,30,14,2014–22,False
+uar1-12-madhav-tiwari,285,12,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Madhav Tiwari,6,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,5,2025–26,False
+uar1-13-sumit-kumar,286,13,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Sumit Kumar,6,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,5,2024,False
+uar1-14-dasun-shanaka,287,14,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Dasun Shanaka,6,All-Rounder,Sri Lanka,Overseas,True,₹30 Lakh,3000000,30,10,2023–26,False
+uar1-15-matthew-short,288,15,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Matthew Short,6,All-Rounder,Australia,Overseas,True,₹30 Lakh,3000000,30,10,2023–26,False
+uar1-16-dwaine-pretorius,289,16,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Dwaine Pretorius,6,All-Rounder,South Africa,Overseas,True,₹30 Lakh,3000000,30,7,2022–23,False
+uar1-17-sanvir-singh,290,17,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Sanvir Singh,6,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,6,2023–24,False
+uar1-18-abdul-basith,291,18,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Abdul Basith,6,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,1,2023,False
+uar1-19-mohit-rathee,292,19,UAR1,Uncapped All-Rounders Set 1 — Emerging All-Rounders,Uncapped,Mohit Rathee,6,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,1,2023,False
+uar2-01-suryansh-shedge,293,1,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Suryansh Shedge,7.5,All-Rounder,India,Indian,False,₹50 Lakh,5000000,50,12,2025–26,False
+uar2-02-shivang-kumar,294,2,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Shivang Kumar,7.5,All-Rounder,India,Indian,False,₹50 Lakh,5000000,50,13,2026,False
+uar2-03-prashant-veer,295,3,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Prashant Veer,7.5,All-Rounder,India,Indian,False,₹50 Lakh,5000000,50,6,2026,False
+uar2-04-musheer-khan,296,4,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Musheer Khan,7.5,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,1,2025,False
+uar2-05-vipraj-nigam,297,5,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Vipraj Nigam,7,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,19,2025–26,False
+uar2-06-arjun-tendulkar,298,6,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Arjun Tendulkar,7,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,6,2023–26,False
+uar2-07-hrithik-shokeen,299,7,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Hrithik Shokeen,7,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,13,2022–23,False
+uar2-08-prerak-mankad,300,8,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Prerak Mankad,7,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,9,2022–23,False
+uar2-09-gulbadin-naib,301,9,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Gulbadin Naib,7,All-Rounder,Afghanistan,Overseas,True,₹30 Lakh,3000000,30,2,2024,False
+uar2-10-kyle-mayers,302,10,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Kyle Mayers,7,All-Rounder,West Indies,Overseas,True,₹30 Lakh,3000000,30,13,2023,False
+uar2-11-swapnil-singh,303,11,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Swapnil Singh,6,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,14,2016–24,False
+uar2-12-fabian-allen,304,12,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Fabian Allen,6,All-Rounder,West Indies,Overseas,True,₹30 Lakh,3000000,30,5,2021–22,False
+uar2-13-karan-sharma,305,13,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Karan Sharma,6,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,3,2022–23,False
+uar2-14-shams-mulani,306,14,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Shams Mulani,6,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,2,2024,False
+uar2-15-sean-abbott,307,15,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Sean Abbott,6,All-Rounder,Australia,Overseas,True,₹30 Lakh,3000000,30,3,2015–22,False
+uar2-16-mayank-dagar,308,16,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Mayank Dagar,6,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,8,2023–24,False
+uar2-17-michael-bracewell,309,17,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Michael Bracewell,6,All-Rounder,New Zealand,Overseas,True,₹30 Lakh,3000000,30,5,2023,False
+uar2-18-rajvardhan-hangargekar,310,18,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Rajvardhan Hangargekar,6,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,2,2023,False
+uar2-19-tanush-kotian,311,19,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Tanush Kotian,6,All-Rounder,India,Indian,False,₹30 Lakh,3000000,30,1,2024,False
+uar2-20-wiaan-mulder,312,20,UAR2,Uncapped All-Rounders Set 2 — Emerging All-Rounders,Uncapped,Wiaan Mulder,6,All-Rounder,South Africa,Overseas,True,₹30 Lakh,3000000,30,1,2025,False
+uwk1-01-salil-arora,313,1,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Salil Arora,7.5,Wicketkeeper,India,Indian,False,₹50 Lakh,5000000,50,14,2026,False
+uwk1-02-kartik-sharma,314,2,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Kartik Sharma,7.5,Wicketkeeper,India,Indian,False,₹50 Lakh,5000000,50,11,2026,False
+uwk1-03-mukul-choudhary,315,3,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Mukul Choudhary,7.5,Wicketkeeper,India,Indian,False,₹50 Lakh,5000000,50,10,2026,False
+uwk1-04-kumar-kushagra,316,4,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Kumar Kushagra,7.5,Wicketkeeper,India,Indian,False,₹50 Lakh,5000000,50,5,2024–26,False
+uwk1-05-robin-minz,317,5,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Robin Minz,7.5,Wicketkeeper,India,Indian,False,₹30 Lakh,3000000,30,4,2025–26,False
+uwk1-06-anuj-rawat,318,6,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Anuj Rawat,7,Wicketkeeper,India,Indian,False,₹30 Lakh,3000000,30,26,2021–24,False
+uwk1-07-narayan-jagadeesan,319,7,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Narayan Jagadeesan,7,Wicketkeeper,India,Indian,False,₹30 Lakh,3000000,30,13,2020–23,False
+uwk1-08-urvil-patel,320,8,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Urvil Patel,7,Wicketkeeper,India,Indian,False,₹30 Lakh,3000000,30,10,2025–26,False
+uwk1-09-vishnu-vinod,321,9,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Vishnu Vinod,7,Wicketkeeper,India,Indian,False,₹50 Lakh,5000000,50,8,2017–26,False
+uwk1-10-tim-seifert,322,10,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Tim Seifert,7,Wicketkeeper,New Zealand,Overseas,True,₹30 Lakh,3000000,30,6,2021–26,False
+uwk1-11-lhuan-dre-pretorius,323,11,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Lhuan-dre Pretorius,7,Wicketkeeper,South Africa,Overseas,True,₹30 Lakh,3000000,30,2,2026,False
+uwk1-12-ravi-singh,324,12,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Ravi Singh,7,Wicketkeeper,India,Indian,False,₹30 Lakh,3000000,30,2,2026,False
+uwk1-13-kusal-mendis,325,13,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Kusal Mendis,7,Wicketkeeper,Sri Lanka,Overseas,True,₹30 Lakh,3000000,30,1,2025,False
+uwk1-14-litton-das,326,14,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Litton Das,7,Wicketkeeper,Bangladesh,Overseas,True,₹30 Lakh,3000000,30,1,2023,False
+uwk1-15-manvinder-bisla,327,15,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Manvinder Bisla,6,Wicketkeeper,India,Indian,False,₹30 Lakh,3000000,30,39,2010–15,False
+uwk1-16-aditya-tare,328,16,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Aditya Tare,6,Wicketkeeper,India,Indian,False,₹30 Lakh,3000000,30,35,2010–17,False
+uwk1-17-shreevats-goswami,329,17,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Shreevats Goswami,6,Wicketkeeper,India,Indian,False,₹30 Lakh,3000000,30,31,2008–20,False
+uwk1-18-ks-bharat,330,18,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,KS Bharat,6,Wicketkeeper,India,Indian,False,₹30 Lakh,3000000,30,11,2021–23,False
+uwk1-19-shai-hope,331,19,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Shai Hope,6,Wicketkeeper,West Indies,Overseas,True,₹30 Lakh,3000000,30,9,2024,False
+uwk1-20-josh-philippe,332,20,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Josh Philippe,6,Wicketkeeper,Australia,Overseas,True,₹30 Lakh,3000000,30,5,2020,False
+uwk1-21-alex-carey,333,21,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Alex Carey,6,Wicketkeeper,Australia,Overseas,True,₹30 Lakh,3000000,30,3,2020,False
+uwk1-22-tejasvi-dahiya,334,22,UWK1,Uncapped Wicketkeepers Set 1 — Emerging Keepers,Uncapped,Tejasvi Dahiya,6,Wicketkeeper,India,Indian,False,₹30 Lakh,3000000,30,2,2026,False
+ubo1-01-brijesh-sharma,335,1,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Brijesh Sharma,7.5,Bowler,India,Indian,False,₹50 Lakh,5000000,50,13,2026,False
+ubo1-02-ashok-sharma,336,2,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Ashok Sharma,7.5,Bowler,India,Indian,False,₹50 Lakh,5000000,50,7,2025–26,False
+ubo1-03-praful-hinge,337,3,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Praful Hinge,7.5,Bowler,India,Indian,False,₹50 Lakh,5000000,50,7,2026,False
+ubo1-04-jayant-yadav,338,4,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Jayant Yadav,7,Bowler,India,Indian,False,₹50 Lakh,5000000,50,22,2015–23,False
+ubo1-05-mukesh-choudhary,339,5,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Mukesh Choudhary,7,Bowler,India,Indian,False,₹30 Lakh,3000000,30,24,2022–26,False
+ubo1-06-umran-malik,340,6,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Umran Malik,7,Bowler,India,Indian,False,₹30 Lakh,3000000,30,26,2021–24,False
+ubo1-07-kuldeep-sen,341,7,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Kuldeep Sen,7,Bowler,India,Indian,False,₹30 Lakh,3000000,30,12,2022–24,False
+ubo1-08-gerald-coetzee,342,8,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Gerald Coetzee,7,Bowler,South Africa,Overseas,True,₹30 Lakh,3000000,30,14,2024–25,False
+ubo1-09-ankit-rajpoot,343,9,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Ankit Rajpoot,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,29,2013–20,False
+ubo1-10-akash-singh,344,10,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Akash Singh,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,12,2021–26,False
+ubo1-11-mujeeb-ur-rahman,345,11,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Mujeeb Ur Rahman,6,Bowler,Afghanistan,Overseas,True,₹30 Lakh,3000000,30,20,2018–25,False
+ubo1-12-darshan-nalkande,346,12,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Darshan Nalkande,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,6,2022–24,False
+ubo1-13-auqib-nabi,347,13,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Auqib Nabi,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,5,2026,False
+ubo1-14-duan-jansen,348,14,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Duan Jansen,6,Bowler,South Africa,Overseas,True,₹30 Lakh,3000000,30,1,2023,False
+ubo1-15-chetan-sakariya,349,15,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Chetan Sakariya,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,20,2021–25,False
+ubo1-16-fazalhaq-farooqi,350,16,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Fazalhaq Farooqi,6,Bowler,Afghanistan,Overseas,True,₹30 Lakh,3000000,30,12,2022–25,False
+ubo1-17-jason-behrendorff,351,17,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Jason Behrendorff,6,Bowler,Australia,Overseas,True,₹30 Lakh,3000000,30,17,2019–23,False
+ubo1-18-kamlesh-nagarkoti,352,18,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Kamlesh Nagarkoti,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,16,2020–22,False
+ubo1-19-kc-cariappa,353,19,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,KC Cariappa,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,11,2015–19,False
+ubo1-20-vijayakanth-viyaskanth,354,20,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Vijayakanth Viyaskanth,6,Bowler,Sri Lanka,Overseas,True,₹30 Lakh,3000000,30,3,2024,False
+ubo1-21-blessing-muzarabani,355,21,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Blessing Muzarabani,6,Bowler,Zimbabwe,Overseas,True,₹30 Lakh,3000000,30,2,2026,False
+ubo1-22-vidwath-kaverappa,356,22,UBO1,Uncapped Bowlers Set 1 — Emerging Pace & Spin,Uncapped,Vidwath Kaverappa,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,1,2024,False
+ubo2-01-allah-ghazanfar,357,1,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Allah Ghazanfar,7.5,Bowler,Afghanistan,Overseas,True,₹50 Lakh,5000000,50,11,2026,False
+ubo2-02-yash-raj-punja,358,2,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Yash Raj Punja,7.5,Bowler,India,Indian,False,₹50 Lakh,5000000,50,8,2026,False
+ubo2-03-vignesh-puthur,359,3,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Vignesh Puthur,7.5,Bowler,India,Indian,False,₹50 Lakh,5000000,50,5,2025,False
+ubo2-04-rasikh-salam,360,4,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Rasikh Salam,7,Bowler,India,Indian,False,₹50 Lakh,5000000,50,25,2019–26,False
+ubo2-05-vijaykumar-vyshak,361,5,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Vijaykumar Vyshak,7,Bowler,India,Indian,False,₹30 Lakh,3000000,30,26,2023–26,False
+ubo2-06-nandre-burger,362,6,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Nandre Burger,7,Bowler,South Africa,Overseas,True,₹30 Lakh,3000000,30,18,2024–26,False
+ubo2-07-manimaran-siddharth,363,7,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Manimaran Siddharth,7,Bowler,India,Indian,False,₹30 Lakh,3000000,30,9,2024–26,False
+ubo2-08-naveen-ul-haq,364,8,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Naveen-ul-Haq,7,Bowler,Afghanistan,Overseas,True,₹30 Lakh,3000000,30,18,2023–24,False
+ubo2-09-matt-henry,365,9,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Matt Henry,6,Bowler,New Zealand,Overseas,True,₹30 Lakh,3000000,30,9,2017–26,False
+ubo2-10-adam-milne,366,10,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Adam Milne,6,Bowler,New Zealand,Overseas,True,₹30 Lakh,3000000,30,11,2016–26,False
+ubo2-11-xavier-bartlett,367,11,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Xavier Bartlett,6,Bowler,Australia,Overseas,True,₹30 Lakh,3000000,30,13,2025–26,False
+ubo2-12-obed-mccoy,368,12,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Obed McCoy,6,Bowler,West Indies,Overseas,True,₹30 Lakh,3000000,30,8,2022–23,False
+ubo2-13-manav-suthar,369,13,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Manav Suthar,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,5,2024–26,False
+ubo2-14-sushant-mishra,370,14,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Sushant Mishra,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,2,2026,False
+ubo2-15-kyle-jamieson,371,15,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Kyle Jamieson,6,Bowler,New Zealand,Overseas,True,₹30 Lakh,3000000,30,15,2021–26,False
+ubo2-16-akash-madhwal,372,16,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Akash Madhwal,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,17,2023–25,False
+ubo2-17-akeal-hosein,373,17,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Akeal Hosein,6,Bowler,West Indies,Overseas,True,₹30 Lakh,3000000,30,8,2023–26,False
+ubo2-18-riley-meredith,374,18,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Riley Meredith,6,Bowler,Australia,Overseas,True,₹30 Lakh,3000000,30,18,2021–23,False
+ubo2-19-km-asif,375,19,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,KM Asif,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,7,2018–23,False
+ubo2-20-richard-gleeson,376,20,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Richard Gleeson,6,Bowler,England,Overseas,True,₹30 Lakh,3000000,30,3,2024–25,False
+ubo2-21-keshav-maharaj,377,21,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Keshav Maharaj,6,Bowler,South Africa,Overseas,True,₹30 Lakh,3000000,30,2,2024,False
+ubo2-22-dilshan-madushanka,378,22,UBO2,Uncapped Bowlers Set 2 — Emerging Pace & Spin,Uncapped,Dilshan Madushanka,6,Bowler,Sri Lanka,Overseas,True,₹30 Lakh,3000000,30,1,2026,False
+ubo3-01-ashwani-kumar,379,1,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Ashwani Kumar,7.5,Bowler,India,Indian,False,₹50 Lakh,5000000,50,10,2025–26,False
+ubo3-02-gurjapneet-singh,380,2,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Gurjapneet Singh,7.5,Bowler,India,Indian,False,₹50 Lakh,5000000,50,8,2026,False
+ubo3-03-kwena-maphaka,381,3,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Kwena Maphaka,7.5,Bowler,South Africa,Overseas,True,₹30 Lakh,3000000,30,4,2024–25,False
+ubo3-04-sakib-hussain,382,4,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Sakib Hussain,7.5,Bowler,India,Indian,False,₹30 Lakh,3000000,30,11,2026,False
+ubo3-05-yash-thakur,383,5,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Yash Thakur,7,Bowler,India,Indian,False,₹30 Lakh,3000000,30,22,2023–26,False
+ubo3-06-kumar-kartikeya,384,6,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Kumar Kartikeya,7,Bowler,India,Indian,False,₹30 Lakh,3000000,30,16,2022–25,False
+ubo3-07-nuwan-thushara,385,7,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Nuwan Thushara,7,Bowler,Sri Lanka,Overseas,True,₹30 Lakh,3000000,30,8,2024–25,False
+ubo3-08-will-o-rourke,386,8,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Will O'Rourke,7,Bowler,New Zealand,Overseas,True,₹30 Lakh,3000000,30,3,2025,False
+ubo3-09-basil-thampi,387,9,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Basil Thampi,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,25,2017–22,False
+ubo3-10-dushmantha-chameera,388,10,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Dushmantha Chameera,6,Bowler,Sri Lanka,Overseas,True,₹30 Lakh,3000000,30,21,2022–26,False
+ubo3-11-zeeshan-ansari,389,11,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Zeeshan Ansari,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,10,2025,False
+ubo3-12-yudhvir-singh,390,12,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Yudhvir Singh,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,9,2023–25,False
+ubo3-13-abhinandan-singh,391,13,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Abhinandan Singh,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,3,2026,False
+ubo3-14-satyanarayana-raju,392,14,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Satyanarayana Raju,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,2,2025,False
+ubo3-15-alzarri-joseph,393,15,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Alzarri Joseph,6,Bowler,West Indies,Overseas,True,₹30 Lakh,3000000,30,22,2019–24,False
+ubo3-16-simarjeet-singh,394,16,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Simarjeet Singh,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,14,2022–25,False
+ubo3-17-spencer-johnson,395,17,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Spencer Johnson,6,Bowler,Australia,Overseas,True,₹30 Lakh,3000000,30,12,2024–26,False
+ubo3-18-sandeep-warrier,396,18,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Sandeep Warrier,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,10,2019–24,False
+ubo3-19-jhye-richardson,397,19,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Jhye Richardson,6,Bowler,Australia,Overseas,True,₹30 Lakh,3000000,30,4,2021–24,False
+ubo3-20-adil-rashid,398,20,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Adil Rashid,6,Bowler,England,Overseas,True,₹30 Lakh,3000000,30,3,2021–23,False
+ubo3-21-luke-wood,399,21,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Luke Wood,6,Bowler,England,Overseas,True,₹30 Lakh,3000000,30,2,2024,False
+ubo3-22-prashant-solanki,400,22,UBO3,Uncapped Bowlers Set 3 — Emerging Pace & Spin,Uncapped,Prashant Solanki,6,Bowler,India,Indian,False,₹30 Lakh,3000000,30,2,2022,False

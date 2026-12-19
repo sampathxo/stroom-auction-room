@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oswald", "Inter", sans-serif;
+  --font-crest: "Cinzel", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-obsidian: #090a0d;
+  --color-charcoal: #111318;
+  --color-charcoal-elevated: #171a21;
+  --color-charcoal-card: #1d212a;
+  --color-gold: #d4af37;
+  --color-gold-bright: #f5c451;
+  --color-gold-muted: #9b7e24;
+  --color-ivory: #f4f1ea;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #090a0d;
+    color: #f4f1ea;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  /* Custom sleek dark-gold scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d0f14;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2b2f3a;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d4af37;
+  }
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #fceabb 0%, #f5c451 45%, #c59b27 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border-glow {
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  box-shadow: 0 0 32px -12px rgba(212, 175, 55, 0.22);
+}
+
+.charcoal-surface {
+  background: linear-gradient(180deg, #161922 0%, #101218 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes ticker-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.animate-live-dot {
+  animation: ticker-pulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

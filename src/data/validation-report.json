@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-12-18T14:57:46.851431+00:00",
+  "sourcePdf": "STROOM_Final_Auction_Catalogue_400.pdf",
+  "passed": true,
+  "checks": {
+    "expectedTotal400": true,
+    "uniqueIds": true,
+    "noDuplicateNames": true,
+    "noDuplicateRecords": true,
+    "singleValidSetMembership": true,
+    "validRolesAndCountries": true,
+    "validBasePrices": true,
+    "setCountsMatchCatalogue": true,
+    "zeroUnclearRows": true
+  },
+  "summary": {
+    "totalPlayers": 400,
+    "expectedTotalPlayers": 400,
+    "totalSets": 26,
+    "indianPlayers": 254,
+    "overseasPlayers": 146,
+    "deccanLegendsCount": 7,
+    "duplicateIdsCount": 0,
+    "duplicateNamesCount": 0,
+    "duplicateRecordsCount": 0,
+    "setMismatchesCount": 0,
+    "reviewItemsCount": 0
+  },
+  "duplicateIds": [],
+  "duplicateNames": [],
+  "duplicateRecords": [],
+  "setMismatches": [],
+  "unassignedSetPlayerIds": []
+}

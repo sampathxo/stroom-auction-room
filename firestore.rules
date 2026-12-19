@@ -1,0 +1,484 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // 1. Reliable exists() check before reading role from users/{uid}
+    function isAdmin() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function validTeamState(teamId, data) {
+      return data.teamId == teamId &&
+        data.initialPurseInRupees is int &&
+        data.initialPurseInRupees == 1200000000 &&
+        data.remainingPurseInRupees is int &&
+        data.remainingPurseInRupees >= 0 &&
+        data.remainingPurseInRupees <= 1200000000 &&
+        data.playersCount is int &&
+        data.playersCount >= 0 &&
+        data.playersCount <= 25 &&
+        data.overseasPlayersCount is int &&
+        data.overseasPlayersCount >= 0 &&
+        data.overseasPlayersCount <= 8 &&
+        data.overseasPlayersCount <= data.playersCount &&
+        data.minSquadSize == 18 &&
+        data.maxSquadSize == 25 &&
+        data.maxOverseas == 8;
+    }
+
+    function teamImmutableMetadataUnchanged() {
+      return request.resource.data.teamId == resource.data.teamId &&
+        request.resource.data.order == resource.data.order &&
+        request.resource.data.teamName == resource.data.teamName &&
+        request.resource.data.shortCode == resource.data.shortCode &&
+        request.resource.data.city == resource.data.city &&
+        request.resource.data.initialPurseInRupees == resource.data.initialPurseInRupees &&
+        request.resource.data.minSquadSize == resource.data.minSquadSize &&
+        request.resource.data.maxSquadSize == resource.data.maxSquadSize &&
+        request.resource.data.maxOverseas == resource.data.maxOverseas;
+    }
+
+    function playerImmutableIdentityUnchanged() {
+      return request.resource.data.playerId == resource.data.playerId &&
+        request.resource.data.name == resource.data.name &&
+        request.resource.data.points == resource.data.points &&
+        request.resource.data.role == resource.data.role &&
+        request.resource.data.country == resource.data.country &&
+        request.resource.data.nationalityType == resource.data.nationalityType &&
+        request.resource.data.basePriceInRupees == resource.data.basePriceInRupees &&
+        request.resource.data.setId == resource.data.setId &&
+        request.resource.data.setOrder == resource.data.setOrder;
+    }
+
+    // Ordinary player updates may NEVER touch a player whose current status is 'sold',
+    // and must keep identity, country, nationalityType, set, and basePriceInRupees immutable.
+    function validNonSoldPlayerTransition() {
+      return resource.data.status != 'sold' &&
+        resource.data.soldTeamId == null &&
+        request.resource.data.status in ['available', 'live', 'unsold', 'withdrawn'] &&
+        request.resource.data.soldTeamId == null &&
+        request.resource.data.soldTeamCode == null &&
+        request.resource.data.soldPriceInRupees == null &&
+        request.resource.data.soldAt == null &&
+        playerImmutableIdentityUnchanged();
+    }
+
+    function validPlayerSaleRecords(playerId, teamId, historyId, auditId) {
+      let teamBefore = get(/databases/$(database)/documents/teams/$(teamId));
+      let teamAfter = getAfter(/databases/$(database)/documents/teams/$(teamId));
+      let squadBeforeExists = exists(/databases/$(database)/documents/teams/$(teamId)/squad/$(playerId));
+      let squadAfter = getAfter(/databases/$(database)/documents/teams/$(teamId)/squad/$(playerId));
+      let histBeforeExists = exists(/databases/$(database)/documents/auctionHistory/$(historyId));
+      let histAfter = getAfter(/databases/$(database)/documents/auctionHistory/$(historyId));
+      let auditBeforeExists = exists(/databases/$(database)/documents/auditLogs/$(auditId));
+      let auditAfter = getAfter(/databases/$(database)/documents/auditLogs/$(auditId));
+      let overseasMatch = (
+        (resource.data.country != 'India' && resource.data.nationalityType == 'Overseas' &&
+          teamAfter.data.overseasPlayersCount == teamBefore.data.overseasPlayersCount + 1) ||
+        (resource.data.country == 'India' && resource.data.nationalityType == 'Indian' &&
+          teamAfter.data.overseasPlayersCount == teamBefore.data.overseasPlayersCount)
+      );
+
+      return !squadBeforeExists &&
+        !histBeforeExists &&
+        !auditBeforeExists &&
+        teamBefore != null &&
+        teamAfter != null &&
+        squadAfter != null &&
+        histAfter != null &&
+        auditAfter != null &&
+        request.resource.data.soldTeamCode == teamBefore.data.shortCode &&
+        squadAfter.data.playerId == playerId &&
+        squadAfter.data.soldTeamId == teamId &&
+        squadAfter.data.soldPriceInRupees == request.resource.data.soldPriceInRupees &&
+        squadAfter.data.country == resource.data.country &&
+        squadAfter.data.nationalityType == resource.data.nationalityType &&
+        squadAfter.data.setId == resource.data.setId &&
+        squadAfter.data.soldByUid == request.auth.uid &&
+        teamAfter.data.remainingPurseInRupees ==
+          teamBefore.data.remainingPurseInRupees - request.resource.data.soldPriceInRupees &&
+        teamAfter.data.playersCount == teamBefore.data.playersCount + 1 &&
+        teamAfter.data.lastTransactionType == 'sale' &&
+        teamAfter.data.lastTransactionPlayerId == playerId &&
+        overseasMatch &&
+        histAfter.data.type == 'hammer_sold' &&
+        histAfter.data.playerId == playerId &&
+        histAfter.data.setId == resource.data.setId &&
+        histAfter.data.teamId == teamId &&
+        histAfter.data.teamCode == teamBefore.data.shortCode &&
+        histAfter.data.amountInRupees == request.resource.data.soldPriceInRupees &&
+        histAfter.data.createdByUid == request.auth.uid &&
+        auditAfter.data.action == 'SALE_CONFIRMED' &&
+        auditAfter.data.targetId == playerId &&
+        auditAfter.data.actorUid == request.auth.uid &&
+        auditAfter.data.details.teamId == teamId &&
+        auditAfter.data.details.amountInRupees == request.resource.data.soldPriceInRupees &&
+        auditAfter.data.details.setId == resource.data.setId;
+    }
+
+    function validPlayerSale(playerId) {
+      return resource.data.status in ['available', 'live', 'unsold'] &&
+        resource.data.soldTeamId == null &&
+        request.resource.data.status == 'sold' &&
+        request.resource.data.soldTeamId is string &&
+        request.resource.data.soldTeamId.size() > 0 &&
+        request.resource.data.soldPriceInRupees is int &&
+        request.resource.data.soldPriceInRupees >= resource.data.basePriceInRupees &&
+        request.resource.data.soldByUid == request.auth.uid &&
+        request.resource.data.lastHistoryEventId is string &&
+        request.resource.data.lastHistoryEventId.size() > 0 &&
+        request.resource.data.lastAuditLogId is string &&
+        request.resource.data.lastAuditLogId.size() > 0 &&
+        playerImmutableIdentityUnchanged() &&
+        validPlayerSaleRecords(
+          playerId,
+          request.resource.data.soldTeamId,
+          request.resource.data.lastHistoryEventId,
+          request.resource.data.lastAuditLogId
+        );
+    }
+
+    function validReversalRecords(playerId, oldTeamId, historyId, auditId) {
+      let teamBefore = get(/databases/$(database)/documents/teams/$(oldTeamId));
+      let teamAfter = getAfter(/databases/$(database)/documents/teams/$(oldTeamId));
+      let squadBeforeExists = exists(/databases/$(database)/documents/teams/$(oldTeamId)/squad/$(playerId));
+      let squadAfterExists = existsAfter(/databases/$(database)/documents/teams/$(oldTeamId)/squad/$(playerId));
+      let histBeforeExists = exists(/databases/$(database)/documents/auctionHistory/$(historyId));
+      let histAfter = getAfter(/databases/$(database)/documents/auctionHistory/$(historyId));
+      let auditBeforeExists = exists(/databases/$(database)/documents/auditLogs/$(auditId));
+      let auditAfter = getAfter(/databases/$(database)/documents/auditLogs/$(auditId));
+      let overseasMatch = (
+        (resource.data.country != 'India' && resource.data.nationalityType == 'Overseas' &&
+          teamAfter.data.overseasPlayersCount == teamBefore.data.overseasPlayersCount - 1) ||
+        (resource.data.country == 'India' && resource.data.nationalityType == 'Indian' &&
+          teamAfter.data.overseasPlayersCount == teamBefore.data.overseasPlayersCount)
+      );
+
+      return squadBeforeExists &&
+        !squadAfterExists &&
+        !histBeforeExists &&
+        !auditBeforeExists &&
+        teamBefore != null &&
+        teamAfter != null &&
+        histAfter != null &&
+        auditAfter != null &&
+        teamAfter.data.remainingPurseInRupees ==
+          teamBefore.data.remainingPurseInRupees + resource.data.soldPriceInRupees &&
+        teamAfter.data.playersCount == teamBefore.data.playersCount - 1 &&
+        teamAfter.data.lastTransactionType == 'reversal' &&
+        teamAfter.data.lastTransactionPlayerId == playerId &&
+        overseasMatch &&
+        histAfter.data.type == 'sale_reversed' &&
+        histAfter.data.playerId == playerId &&
+        histAfter.data.setId == resource.data.setId &&
+        histAfter.data.teamId == oldTeamId &&
+        histAfter.data.teamCode == teamBefore.data.shortCode &&
+        histAfter.data.amountInRupees == resource.data.soldPriceInRupees &&
+        histAfter.data.createdByUid == request.auth.uid &&
+        auditAfter.data.action == 'SALE_REVERSED' &&
+        auditAfter.data.targetId == playerId &&
+        auditAfter.data.actorUid == request.auth.uid &&
+        auditAfter.data.details.teamId == oldTeamId &&
+        auditAfter.data.details.refundRupees == resource.data.soldPriceInRupees &&
+        auditAfter.data.details.setId == resource.data.setId;
+    }
+
+    // Resetting a sold player to 'available' is ONLY allowed as part of a full atomic
+    // reversal transaction that removes the existing squad doc, refunds the team, and logs history + audit.
+    function validAtomicSaleReversal(playerId) {
+      return resource.data.status == 'sold' &&
+        resource.data.soldTeamId is string &&
+        resource.data.soldTeamId.size() > 0 &&
+        resource.data.soldPriceInRupees is int &&
+        request.resource.data.status == 'available' &&
+        request.resource.data.soldTeamId == null &&
+        request.resource.data.soldTeamCode == null &&
+        request.resource.data.soldPriceInRupees == null &&
+        request.resource.data.soldAt == null &&
+        request.resource.data.soldByUid == null &&
+        request.resource.data.lastHistoryEventId is string &&
+        request.resource.data.lastHistoryEventId.size() > 0 &&
+        request.resource.data.lastAuditLogId is string &&
+        request.resource.data.lastAuditLogId.size() > 0 &&
+        playerImmutableIdentityUnchanged() &&
+        validReversalRecords(
+          playerId,
+          resource.data.soldTeamId,
+          request.resource.data.lastHistoryEventId,
+          request.resource.data.lastAuditLogId
+        );
+    }
+
+    function validInitAuditAndSettings(auditId) {
+      let auditAfter = getAfter(/databases/$(database)/documents/auditLogs/$(auditId));
+      let settingsAfter = getAfter(/databases/$(database)/documents/auctionSettings/live);
+      return auditAfter != null &&
+        auditAfter.data.action == 'DATABASE_IMPORTED' &&
+        auditAfter.data.actorUid == request.auth.uid &&
+        settingsAfter != null &&
+        settingsAfter.data.auctionStatus == 'idle' &&
+        settingsAfter.data.currentPlayerId == null;
+    }
+
+    // Initial team creation (never reads resource.data)
+    function validInitialTeamCreation(teamId) {
+      return validTeamState(teamId, request.resource.data) &&
+        request.resource.data.remainingPurseInRupees == 1200000000 &&
+        request.resource.data.playersCount == 0 &&
+        request.resource.data.overseasPlayersCount == 0 &&
+        request.resource.data.lastTransactionType == 'init' &&
+        request.resource.data.lastAuditLogId is string &&
+        request.resource.data.lastAuditLogId.size() > 0 &&
+        validInitAuditAndSettings(request.resource.data.lastAuditLogId);
+    }
+
+    // Existing team reset (only valid during an atomic DATABASE_IMPORTED re-seed)
+    function validExistingTeamReset() {
+      return resource.data.playersCount >= 0 &&
+        request.resource.data.remainingPurseInRupees == 1200000000 &&
+        request.resource.data.playersCount == 0 &&
+        request.resource.data.overseasPlayersCount == 0 &&
+        request.resource.data.lastTransactionType == 'init' &&
+        request.resource.data.lastAuditLogId is string &&
+        request.resource.data.lastAuditLogId.size() > 0 &&
+        validInitAuditAndSettings(request.resource.data.lastAuditLogId);
+    }
+
+    function validTeamSaleAgainstPlayer(teamId, playerId) {
+      let playerBefore = get(/databases/$(database)/documents/players/$(playerId));
+      let playerAfter = getAfter(/databases/$(database)/documents/players/$(playerId));
+      let squadBeforeExists = exists(/databases/$(database)/documents/teams/$(teamId)/squad/$(playerId));
+      let squadAfter = getAfter(/databases/$(database)/documents/teams/$(teamId)/squad/$(playerId));
+      let overseasDelta = (
+        (playerBefore.data.country != 'India' && playerBefore.data.nationalityType == 'Overseas' &&
+          request.resource.data.overseasPlayersCount == resource.data.overseasPlayersCount + 1) ||
+        (playerBefore.data.country == 'India' && playerBefore.data.nationalityType == 'Indian' &&
+          request.resource.data.overseasPlayersCount == resource.data.overseasPlayersCount)
+      );
+
+      return !squadBeforeExists &&
+        playerBefore != null &&
+        playerAfter != null &&
+        squadAfter != null &&
+        playerBefore.data.status != 'sold' &&
+        playerBefore.data.soldTeamId == null &&
+        playerAfter.data.status == 'sold' &&
+        playerAfter.data.soldTeamId == teamId &&
+        playerAfter.data.lastHistoryEventId is string &&
+        playerAfter.data.lastAuditLogId is string &&
+        squadAfter.data.playerId == playerId &&
+        squadAfter.data.soldTeamId == teamId &&
+        squadAfter.data.soldPriceInRupees == playerAfter.data.soldPriceInRupees &&
+        request.resource.data.playersCount == resource.data.playersCount + 1 &&
+        request.resource.data.remainingPurseInRupees ==
+          resource.data.remainingPurseInRupees - playerAfter.data.soldPriceInRupees &&
+        overseasDelta;
+    }
+
+    function validTeamReversalAgainstPlayer(teamId, playerId) {
+      let playerBefore = get(/databases/$(database)/documents/players/$(playerId));
+      let playerAfter = getAfter(/databases/$(database)/documents/players/$(playerId));
+      let squadBeforeExists = exists(/databases/$(database)/documents/teams/$(teamId)/squad/$(playerId));
+      let squadAfterExists = existsAfter(/databases/$(database)/documents/teams/$(teamId)/squad/$(playerId));
+      let overseasDelta = (
+        (playerBefore.data.country != 'India' && playerBefore.data.nationalityType == 'Overseas' &&
+          request.resource.data.overseasPlayersCount == resource.data.overseasPlayersCount - 1) ||
+        (playerBefore.data.country == 'India' && playerBefore.data.nationalityType == 'Indian' &&
+          request.resource.data.overseasPlayersCount == resource.data.overseasPlayersCount)
+      );
+
+      return squadBeforeExists &&
+        !squadAfterExists &&
+        playerBefore != null &&
+        playerAfter != null &&
+        playerBefore.data.status == 'sold' &&
+        playerBefore.data.soldTeamId == teamId &&
+        playerAfter.data.status == 'available' &&
+        playerAfter.data.soldTeamId == null &&
+        playerAfter.data.lastHistoryEventId is string &&
+        playerAfter.data.lastAuditLogId is string &&
+        request.resource.data.playersCount == resource.data.playersCount - 1 &&
+        request.resource.data.remainingPurseInRupees ==
+          resource.data.remainingPurseInRupees + playerBefore.data.soldPriceInRupees &&
+        overseasDelta;
+    }
+
+    function validTeamSaleUpdate(teamId) {
+      return request.resource.data.lastTransactionType == 'sale' &&
+        request.resource.data.lastTransactionPlayerId is string &&
+        request.resource.data.lastTransactionPlayerId.size() > 0 &&
+        validTeamSaleAgainstPlayer(teamId, request.resource.data.lastTransactionPlayerId);
+    }
+
+    function validTeamReversalUpdate(teamId) {
+      return request.resource.data.lastTransactionType == 'reversal' &&
+        request.resource.data.lastTransactionPlayerId is string &&
+        request.resource.data.lastTransactionPlayerId.size() > 0 &&
+        validTeamReversalAgainstPlayer(teamId, request.resource.data.lastTransactionPlayerId);
+    }
+
+    function validSquadCreation(teamId, playerId) {
+      let playerBefore = get(/databases/$(database)/documents/players/$(playerId));
+      let playerAfter = getAfter(/databases/$(database)/documents/players/$(playerId));
+      let teamAfter = getAfter(/databases/$(database)/documents/teams/$(teamId));
+      return playerBefore != null &&
+        playerAfter != null &&
+        teamAfter != null &&
+        playerBefore.data.status != 'sold' &&
+        playerBefore.data.soldTeamId == null &&
+        request.resource.data.playerId == playerId &&
+        request.resource.data.soldTeamId == teamId &&
+        request.resource.data.soldPriceInRupees is int &&
+        request.resource.data.soldPriceInRupees >= playerBefore.data.basePriceInRupees &&
+        playerAfter.data.status == 'sold' &&
+        playerAfter.data.soldTeamId == teamId &&
+        playerAfter.data.soldPriceInRupees == request.resource.data.soldPriceInRupees &&
+        request.resource.data.country == playerBefore.data.country &&
+        request.resource.data.nationalityType == playerBefore.data.nationalityType &&
+        request.resource.data.setId == playerBefore.data.setId &&
+        validTeamState(teamId, teamAfter.data);
+    }
+
+    function validSquadDeletion(teamId, playerId) {
+      let squadBeforeExists = exists(/databases/$(database)/documents/teams/$(teamId)/squad/$(playerId));
+      let playerBefore = get(/databases/$(database)/documents/players/$(playerId));
+      let playerAfter = getAfter(/databases/$(database)/documents/players/$(playerId));
+      return squadBeforeExists &&
+        playerBefore != null &&
+        playerAfter != null &&
+        playerBefore.data.status == 'sold' &&
+        playerBefore.data.soldTeamId == teamId &&
+        playerAfter.data.status == 'available' &&
+        playerAfter.data.soldTeamId == null;
+    }
+
+    // 1. users: private user/admin records. Users cannot assign or escalate roles.
+    match /users/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update, delete: if false;
+    }
+
+    // 2. players: public read-only; admin-only writes with strict identity, sale, and reversal invariants
+    match /players/{playerId} {
+      allow read: if true;
+      allow create: if isAdmin() &&
+        request.resource.data.playerId == playerId &&
+        request.resource.data.status == 'available' &&
+        request.resource.data.soldTeamId == null &&
+        request.resource.data.soldTeamCode == null &&
+        request.resource.data.soldPriceInRupees == null &&
+        request.resource.data.soldAt == null &&
+        request.resource.data.basePriceInRupees is int &&
+        request.resource.data.basePriceInRupees > 0 &&
+        (
+          (request.resource.data.country != 'India' && request.resource.data.nationalityType == 'Overseas') ||
+          (request.resource.data.country == 'India' && request.resource.data.nationalityType == 'Indian')
+        );
+      allow update: if isAdmin() && (
+        validNonSoldPlayerTransition() ||
+        validPlayerSale(playerId) ||
+        validAtomicSaleReversal(playerId)
+      );
+      allow delete: if false;
+    }
+
+    // 3. teams & team squads: public read-only; no arbitrary metadata or purse modifications allowed
+    match /teams/{teamId} {
+      allow read: if true;
+      allow create: if isAdmin() && validInitialTeamCreation(teamId);
+      allow update: if isAdmin() &&
+        validTeamState(teamId, request.resource.data) &&
+        teamImmutableMetadataUnchanged() &&
+        (
+          validExistingTeamReset() ||
+          validTeamSaleUpdate(teamId) ||
+          validTeamReversalUpdate(teamId)
+        );
+      allow delete: if false;
+
+      match /squad/{playerId} {
+        allow read: if true;
+        allow create: if isAdmin() && validSquadCreation(teamId, playerId);
+        allow update: if false;
+        allow delete: if isAdmin() && validSquadDeletion(teamId, playerId);
+      }
+    }
+
+    // 4. auctionSets: public read-only, admin-only create or status-only update
+    match /auctionSets/{setId} {
+      allow read: if true;
+      allow create: if isAdmin() &&
+        request.resource.data.setId == setId &&
+        request.resource.data.status in ['pending', 'active', 'completed'];
+      allow update: if isAdmin() &&
+        request.resource.data.setId == resource.data.setId &&
+        request.resource.data.code == resource.data.code &&
+        request.resource.data.order == resource.data.order &&
+        request.resource.data.name == resource.data.name &&
+        request.resource.data.status in ['pending', 'active', 'completed'];
+      allow delete: if false;
+    }
+
+    // 5. auctionHistory: public read-only, permanent append-only by admins
+    match /auctionHistory/{eventId} {
+      allow read: if true;
+      allow create: if isAdmin() &&
+        request.resource.data.createdByUid == request.auth.uid &&
+        request.resource.data.playerId is string &&
+        request.resource.data.setId is string &&
+        request.resource.data.amountInRupees is int &&
+        request.resource.data.amountInRupees >= 0 &&
+        request.resource.data.type in [
+          'opening',
+          'increment',
+          'hammer_sold',
+          'hammer_unsold',
+          'withdrawn',
+          'sale_reversed',
+          'set_started',
+          'set_reopened',
+          'auction_paused',
+          'auction_resumed',
+          'undo'
+        ];
+      allow update, delete: if false;
+    }
+
+    // 6. auctionSettings: public read-only, admin-only create/update on 'live'
+    match /auctionSettings/{docId} {
+      allow read: if true;
+      allow create, update: if isAdmin() &&
+        docId == 'live' &&
+        request.resource.data.auctionStatus in [
+          'idle',
+          'live',
+          'paused',
+          'sold',
+          'unsold',
+          'completed'
+        ] &&
+        request.resource.data.currentBidInRupees is int &&
+        request.resource.data.currentBidInRupees >= 0 &&
+        request.resource.data.bidCount is int &&
+        request.resource.data.bidCount >= 0;
+      allow delete: if false;
+    }
+
+    // 7. auditLogs: private admin-only read & immutable append-only create
+    match /auditLogs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() &&
+        request.resource.data.actorUid == request.auth.uid &&
+        request.resource.data.action is string &&
+        request.resource.data.targetId is string &&
+        request.resource.data.summary is string;
+      allow update, delete: if false;
+    }
+  }
+}
